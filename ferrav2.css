@@ -789,3 +789,15 @@ body div.switch-widget,
   --island-bg-color: var(--ferra-ash) !important;
   --button-hover-bg: var(--ferra-hover) !important;
 }
+
+/* ─── 11. Escritura a mano: barras flotantes ──────────────────────── */
+/* Las barras (herramientas, grosor/colores y zoom) son grupos
+   .tn-overlay-control-group con fondo --overlay-button-background (ash)
+   y flotan sobre el margen ash que rodea la hoja: se fundían. Fondo night
+   y borde umber en los cuatro lados (Trilium solo pone 1px abajo y a la
+   derecha, con --overlay-button-shadow-color). */
+.handwriting-container .tn-overlay-control-group {
+  --overlay-button-background: var(--ferra-night);
+  --overlay-button-shadow-color: var(--ferra-umber);
+  border: 1px solid var(--ferra-umber);
+}
