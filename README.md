@@ -2,11 +2,16 @@
 
 ![ferrav2 on the TriliumNext demo note](capture.png)
 
-A dark theme for [TriliumNext](https://github.com/TriliumNext/Trilium) built on the [Ferra](https://github.com/casperstorm/ferra) palette.
+A dark theme, with an optional light variant, for [TriliumNext](https://github.com/TriliumNext/Trilium) built on the [Ferra](https://github.com/casperstorm/ferra) palette.
 
 Ferra is a warm palette of earthy browns and greens, with blush, coral, and rose as accents. This theme maps those colors onto the built-in Next dark theme: backgrounds, text, selection, links, editors, boards, and the note map. Mixes and translucent states are derived from the official colors. The stylesheet does not introduce hues of its own.
 
 It targets the current TriliumNext interface (`#appThemeBase=next-dark`), not the legacy theme.
+
+Two files:
+
+- [`ferrav2.css`](ferrav2.css): the dark theme. Everything lives here.
+- [`ferrav2-light.css`](ferrav2-light.css): the light variant. It imports `ferrav2.css` and redefines only the palette and the few values that are not variables. See [Light variant](#light-variant).
 
 ## Palette
 
@@ -42,12 +47,30 @@ Muted text, placeholders, and hover are precomputed mixes, because the note-map 
 | Faint | `#7f6b62` | Blush 40% over night |
 | Hover | `#504748` | Ash 88% with blush 12% |
 
+## Light variant
+
+Ferra has no official light palette, so the light variant is built from the Ferra colors only, with no white. The paper is blush itself; surfaces are blush mixed with bark; text is night; accents are the Ferra colors mixed with night until they read on the paper. Every rule in `ferrav2.css` uses the palette by role, so redefining the variables turns the whole theme light.
+
+| Role | Dark | Light |
+| --- | --- | --- |
+| Paper | Night `#2b292d` | Blush `#fecdb2` |
+| Surfaces | Ash `#383539` | `#f0c2aa` (blush 90% + bark) |
+| Code blocks | Black `#1f1e20` | `#e9bca6` (blush 85% + bark) |
+| Hover | `#504748` | `#e1b7a2` (blush 80% + bark) |
+| Selection, borders | Umber `#4d424b` | `#d6ae9c` (blush 72% + bark) |
+| Text | Blush `#fecdb2` | Night `#2b292d` |
+| Secondary text | `#ae8f7f` | Umber `#4d424b` |
+| Links, accent | Coral `#ffa07a` | `#80594c` (coral 40% + night) |
+
+Trilium disables its own light/dark switch for custom themes, and its automatic mode only follows the operating system. That is why the light variant is a second theme you pick in **Options → Appearance**, instead of a mode of the first one. In a light theme Trilium also stops inverting PDF pages in handwriting notes.
+
 ## What it covers
 
 - **Chrome.** Note tree, launch bar, tabs, menus, modals, toasts, quick search, scrollbars, buttons, inputs, and the native title bar. Menus and tooltips are opaque, so the desktop does not show through them.
 - **Text notes.** Headings, quotes, tables, highlights, find-in-note, and highlight.js tokens, all in the Ferra palette.
 - **Code notes.** CodeMirror 6 gutters, active line, caret, and selection.
 - **Boards.** Columns and cards use Ferra surfaces. A note color is mixed into those surfaces so a column stays recognizable and the rest of the palette holds.
+- **Spreadsheets.** Univer menus, dropdowns, tooltips, dialogs, buttons, and the zoom slider use the Ferra surfaces. The grid is blended onto night. The blue cell selection is set by Univer's JavaScript theme and stays blue.
 - **Elsewhere.** Calendar, admonitions, search-syntax coloring, logs, database space usage, note badges, switches, and the dark Excalidraw canvas.
 - **Note map.** Relation lines, anchors, and node fills are set with plain hex, which is what the canvas reader accepts.
 
@@ -73,6 +96,26 @@ Note color (`.with-hue`) is cleared in quick-edit dialogs, calendars, tooltips, 
 
 4. Refresh with `Ctrl+Shift+R`, open **Options → Appearance**, and select **ferrav2**.
 5. Quit Trilium and open it again. The theme CSS is cached, and the native title bar color is read when the window opens, so a hot refresh does not update it. The title bar is set in hex on `body` for that reason (`#383539` background, `#fecdb2` foreground).
+
+### Light variant (optional)
+
+1. Install `ferrav2` first, as above, and note its note ID (**Note info**, or the last part of the `#root/…` URL).
+2. Create a second CSS code note and paste [`ferrav2-light.css`](ferrav2-light.css) into it.
+3. Replace `FERRAV2_NOTE_ID` in its `@import` line with that ID.
+4. Add these labels:
+
+   ```
+   #appTheme=ferrav2-light
+   #appThemeBase=next-light
+   ```
+
+5. Select **ferrav2-light** in **Options → Appearance**, then quit Trilium and open it again.
+
+To change the theme, edit only `ferrav2.css`. The light note picks the change up through the import.
+
+## Editing the theme
+
+The first block of `ferrav2.css` is a protocol (P1–P10): the file map, the palette rules, the role of each color, the states every control needs, how to override Trilium and third-party styles, and the light-variant rules. Read it before changing the theme, whether you are a person or an AI.
 
 ## Credits
 

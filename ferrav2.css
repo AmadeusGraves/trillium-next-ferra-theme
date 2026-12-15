@@ -5,6 +5,9 @@
  *  alacritty/ghostty ports). Only those colours are used; alpha and
  *  mixes are derived from them, never new colours.
  *
+ *  Dark only. The light variant is the note "ferrav2-light": it
+ *  @imports this note and overrides only the light values. See P10.
+ *
  *  Note colour (.with-hue): neutralised in modals and panels; on the
  *  board it is mixed with the ferra backgrounds (§ 5).
  *  Doc: https://docs.triliumnotes.org/user-guide/theme-development/
@@ -95,6 +98,20 @@
  *     Say: which component (with a visible example, e.g. the button
  *     label), what the original colours were and why that was wrong,
  *     and which rule of P3/P5 the fix follows. Keep comments short.
+ *
+ *  P10. LIGHT VARIANT (note "ferrav2-light")
+ *     - This note is dark only: no light rules and no
+ *       @media (prefers-color-scheme) here. Trilium disables its own
+ *       light/dark switch for custom themes, so light is a second
+ *       theme that @imports this one and redefines the palette.
+ *     - Write every rule with --ferra-* variables by role (P3): then
+ *       it turns light by itself. In light mode --ferra-night is the
+ *       paper and --ferra-blush the text.
+ *     - Anything that is not a variable (hex in 8b, the title bar,
+ *       the select arrow SVG, --dark-theme-* values, blend modes)
+ *       needs a light override in ferrav2-light, with the same
+ *       selector and the same section number.
+ *     - Check every change with both themes selected.
  *
  *  P9. WORKFLOW FOR A NEW FIX
  *     1. Identify the element: sample the screenshot pixel colour and
@@ -401,9 +418,10 @@
   --bottom-panel-title-bar-background-color: var(--ferra-umber);
   --status-bar-border-color: var(--ferra-ash);
 
-  /* Scrollbar */
-  --scrollbar-thumb-color: var(--ferra-umber);
-  --scrollbar-thumb-hover-color: var(--ferra-bark);
+  /* Scrollbar: umber on night was barely visible. Bark at rest, like
+     slider tracks (P3); muted on hover so the grab is clear. */
+  --scrollbar-thumb-color: var(--ferra-bark);
+  --scrollbar-thumb-hover-color: var(--ferra-muted);
   --scrollbar-background-color: transparent;
 
   /* Code */
@@ -1125,7 +1143,8 @@ body div.switch-widget,
    and the row/column highlight stay blue. Univer takes them from the
    JS theme passed at start-up (setTheme), not from CSS. A hue-rotate
    filter was rejected because it also shifts coloured cells. Do not
-   try to fix it from this theme. */
+   try to fix it from this theme.
+   ferrav2-light turns this blend off (P10). */
 .note-detail-spreadsheet {
   isolation: isolate;
 }

@@ -1,0 +1,124 @@
+/* ════════════════════════════════════════════════════════════════════
+ *  FERRA v2 LIGHT — TriliumNext
+ *  Base: #appThemeBase=next-light
+ *  Loads the whole dark theme ferrav2 and then overrides only what
+ *  changes in light mode. Every rule of ferrav2 is written with
+ *  --ferra-* variables by role (ferrav2 P3), so most of the theme
+ *  turns light just by redefining the palette below.
+ *
+ *  INSTALL: replace FERRAV2_NOTE_ID in the @import below with the
+ *  note ID of your ferrav2 note (Note info, or the #root/... URL).
+ *
+ *  Rules for this note:
+ *  - The @import must stay first. Its relative URL resolves next to
+ *    this note's own URL (api/notes/download/<id>).
+ *  - Same variable names and roles as ferrav2; only values change. In
+ *    light mode --ferra-night is the paper and --ferra-blush the text.
+ *  - Use the SAME selector as the ferrav2 rule you override: this note
+ *    comes after the import, so equal specificity wins here.
+ *  - Ferra has no official light variant. Only ferra colours are used:
+ *    the paper is blush itself, and every other value is a ferra
+ *    colour or a mix of two ferra colours, precomputed as hex with its
+ *    formula (WCAG contrast on the paper in brackets). Never white or
+ *    any colour outside the ferra palette.
+ *  - Keep the sections numbered as in ferrav2.
+ *  After editing: close and reopen Trilium (theme CSS is cached).
+ * ════════════════════════════════════════════════════════════════════ */
+
+@import url("FERRAV2_NOTE_ID");
+
+/* ─── 1. Light palette ──────────────────────────────────────────────── */
+:root {
+  --ferra-night: #fecdb2;   /* paper: blush */
+  --ferra-ash:   #f0c2aa;   /* surfaces: blush 90% + bark */
+  --ferra-black: #e9bca6;   /* code blocks, backdrop: blush 85% + bark */
+  --ferra-hover: #e1b7a2;   /* hover: blush 80% + bark */
+  --ferra-umber: #d6ae9c;   /* selection and borders: blush 72% + bark */
+  --ferra-bark:  #6f5d63;   /* unchanged: bark (4.3) */
+  --ferra-blush: #2b292d;   /* text: night (10.0) */
+  --ferra-muted: #4d424b;   /* secondary text: umber (6.6) */
+  --ferra-faint: #7f6b62;   /* placeholder: faint, unchanged (3.5) */
+  --ferra-coral: #80594c;   /* coral 40% + night (4.2) */
+  --ferra-rose:  #785f68;   /* rose 38% + night (4.0) */
+  --ferra-sage:  #616157;   /* sage 40% + night (4.4) */
+  --ferra-sage-dim: #5f5e51;   /* sage-dim 45% + night */
+  --ferra-honey: #726644;   /* honey 35% + night (3.9) */
+  --ferra-mist:  #6d6c75;   /* mist 40% + night (3.6) */
+  --ferra-ember: #985158;   /* ember 60% + night (4.0) */
+  --ferra-red-dim: #934a52; /* red-dim 70% + night */
+}
+
+/* ─── 2. Next theme variables that are not ferra variables ──────────── */
+/* Theme style, Mermaid and the select arrow (the SVG needs hex). */
+#trilium-app,
+:root:root {
+  --theme-style: light;
+  --mermaid-theme: default;
+  --select-arrow-svg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='transparent' stroke='%232b292d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/></svg>");
+}
+
+/* Native title bar: the doc asks for hex on body. */
+body {
+  --native-titlebar-background: #f0c2aa;
+  --native-titlebar-foreground: #2b292d;
+}
+
+/* ─── 6. Text notes ─────────────────────────────────────────────────── */
+/* Highlighted text: the original ferra honey as a marker, with night
+   text (the redefined --ferra-honey is the dark text accent). */
+.ck-content mark {
+  background: #f5d76e;
+  color: var(--ferra-blush);
+}
+
+/* ─── 8b. Note map (canvas) ─────────────────────────────────────────── */
+/* Same roles with the light values (the canvas needs hex). */
+.style-resolver { color: #6f5d63 !important; }
+.style-resolver .style-resolver-background  { color: #fecdb2 !important; }
+.style-resolver .style-resolver-anchor      { color: #2b292d !important; }
+.style-resolver .style-resolver-anchor-icon { color: #fecdb2 !important; }
+
+/* ─── 9. Note colours ───────────────────────────────────────────────── */
+/* Trilium computes a dark and a light shade of each note colour;
+   ferrav2 picks the dark one, here the light one. */
+.use-note-color { --custom-color: var(--light-theme-custom-color); }
+
+/* ─── 14. Spreadsheet (Univer) ──────────────────────────────────────── */
+/* Univer's scale runs the other way in light mode (gray-0 =
+   background, gray-900 = text), so the mapping is reversed. */
+:root:root {
+  --univer-gray-0:   var(--ferra-night);
+  --univer-gray-50:  var(--ferra-night);
+  --univer-gray-100: var(--ferra-ash);
+  --univer-gray-200: var(--ferra-hover);
+  --univer-gray-300: var(--ferra-umber);
+  --univer-gray-400: var(--ferra-faint);
+  --univer-gray-500: var(--ferra-muted);
+  --univer-gray-600: var(--ferra-bark);
+  --univer-gray-700: var(--ferra-blush);
+  --univer-gray-800: var(--ferra-blush);
+  --univer-gray-900: var(--ferra-blush);
+  --univer-gray-1000: var(--ferra-blush);
+  --univer-primary-50:  var(--ferra-umber);
+  --univer-primary-100: var(--ferra-umber);
+  --univer-primary-200: var(--ferra-umber);
+  --univer-primary-300: var(--ferra-coral);
+  --univer-primary-400: var(--ferra-coral);
+  --univer-primary-500: var(--ferra-coral);
+  --univer-primary-600: var(--ferra-blush);
+  --univer-primary-700: var(--ferra-blush);
+  --univer-primary-800: var(--ferra-blush);
+  --univer-primary-900: var(--ferra-blush);
+}
+
+/* The dark grid blend of ferrav2 (screen over night) would wash out
+   the light grid Univer draws here: turn it off. */
+.note-detail-spreadsheet {
+  isolation: auto;
+}
+.note-detail-spreadsheet :has(> canvas) {
+  background-color: transparent;
+}
+.note-detail-spreadsheet canvas {
+  mix-blend-mode: normal;
+}
