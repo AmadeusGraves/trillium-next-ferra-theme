@@ -1,6 +1,10 @@
 # ferrav2
 
-![ferrav2 on the TriliumNext demo note](capture.png)
+![ferrav2, the dark theme](capture.png)
+
+![ferrav2-light, the light variant](capture-light.png)
+
+*Illustrations drawn with the colors and fonts of the theme, not screenshots of TriliumNext.*
 
 A dark theme, with an optional light variant, for [TriliumNext](https://github.com/TriliumNext/Trilium) built on the [Ferra](https://github.com/casperstorm/ferra) palette.
 
@@ -22,13 +26,13 @@ Official names and values, from the [Ferra README](https://github.com/casperstor
 | Night | <img src="assets/palette/2b292d.svg" width="16" height="16" alt=""> `#2b292d` | Window and editor background |
 | Ash | <img src="assets/palette/383539.svg" width="16" height="16" alt=""> `#383539` | Panels, cards, inputs, menus |
 | Umber | <img src="assets/palette/4d424b.svg" width="16" height="16" alt=""> `#4d424b` | Selection and active items |
-| Bark | <img src="assets/palette/6f5d63.svg" width="16" height="16" alt=""> `#6f5d63` | Focus rings, tree expanders |
+| Bark | <img src="assets/palette/6f5d63.svg" width="16" height="16" alt=""> `#6f5d63` | Slider and switch tracks, pressed state, decorative lines. Never text |
 | Mist | <img src="assets/palette/d1d1e0.svg" width="16" height="16" alt=""> `#d1d1e0` | Kept on the palette. Interface text uses blush |
 | Sage | <img src="assets/palette/b1b695.svg" width="16" height="16" alt=""> `#b1b695` | Success, tips, done tasks |
 | Blush | <img src="assets/palette/fecdb2.svg" width="16" height="16" alt=""> `#fecdb2` | Text and caret |
-| Coral | <img src="assets/palette/ffa07a.svg" width="16" height="16" alt=""> `#ffa07a` | Links and focus accents |
+| Coral | <img src="assets/palette/ffa07a.svg" width="16" height="16" alt=""> `#ffa07a` | Links, focus rings, bar of the selected note |
 | Rose | <img src="assets/palette/f6b6c9.svg" width="16" height="16" alt=""> `#f6b6c9` | Keywords and secondary accents |
-| Ember | <img src="assets/palette/e06b75.svg" width="16" height="16" alt=""> `#e06b75` | Errors and destructive actions |
+| Ember | <img src="assets/palette/e06b75.svg" width="16" height="16" alt=""> `#e06b75` | Error accents and code tokens. Error text uses the lighter mix below |
 | Honey | <img src="assets/palette/f5d76e.svg" width="16" height="16" alt=""> `#f5d76e` | Warnings and search highlights |
 
 A few values come from the official terminal ports and are used the same way:
@@ -39,13 +43,17 @@ A few values come from the official terminal ports and are used the same way:
 | Red (dim) | <img src="assets/palette/c05862.svg" width="16" height="16" alt=""> `#c05862` | Alacritty normal red |
 | Sage (dim) | <img src="assets/palette/9f9f7c.svg" width="16" height="16" alt=""> `#9f9f7c` | Alacritty bright green |
 
-Muted text, placeholders, and hover are precomputed mixes, because the note-map canvas does not understand `color-mix()`:
+Muted text, placeholders, field borders, error text, and hover are precomputed mixes, because the note-map canvas does not understand `color-mix()`:
 
 | Token | Hex | Mix |
 | --- | --- | --- |
-| Muted | <img src="assets/palette/ae8f7f.svg" width="16" height="16" alt=""> `#ae8f7f` | Blush 62% over night |
-| Faint | <img src="assets/palette/7f6b62.svg" width="16" height="16" alt=""> `#7f6b62` | Blush 40% over night |
+| Muted | <img src="assets/palette/d2ab96.svg" width="16" height="16" alt=""> `#d2ab96` | Blush 79% over night. Secondary text |
+| Faint | <img src="assets/palette/ba9987.svg" width="16" height="16" alt=""> `#ba9987` | Blush 68% over night. Placeholders, code comments, line numbers |
+| Line | <img src="assets/palette/947b70.svg" width="16" height="16" alt=""> `#947b70` | Blush 50% over night. Field borders |
+| Error | <img src="assets/palette/e78182.svg" width="16" height="16" alt=""> `#e78182` | Ember 78% with blush. Error text |
 | Hover | <img src="assets/palette/504748.svg" width="16" height="16" alt=""> `#504748` | Ash 88% with blush 12% |
+
+Text reaches a WCAG contrast of at least 4.5:1 on the page, panels, and code blocks; field borders and focus rings reach 3:1. Disabled controls are dimmer on purpose.
 
 ## Light variant
 
@@ -59,8 +67,11 @@ Ferra has no official light palette, so the light variant is built from the Ferr
 | Hover | <img src="assets/palette/504748.svg" width="16" height="16" alt=""> `#504748` | <img src="assets/palette/e1b7a2.svg" width="16" height="16" alt=""> `#e1b7a2` (blush 80% + bark) |
 | Selection, borders | Umber <img src="assets/palette/4d424b.svg" width="16" height="16" alt=""> `#4d424b` | <img src="assets/palette/d6ae9c.svg" width="16" height="16" alt=""> `#d6ae9c` (blush 72% + bark) |
 | Text | Blush <img src="assets/palette/fecdb2.svg" width="16" height="16" alt=""> `#fecdb2` | Night <img src="assets/palette/2b292d.svg" width="16" height="16" alt=""> `#2b292d` |
-| Secondary text | <img src="assets/palette/ae8f7f.svg" width="16" height="16" alt=""> `#ae8f7f` | Umber <img src="assets/palette/4d424b.svg" width="16" height="16" alt=""> `#4d424b` |
-| Links, accent | Coral <img src="assets/palette/ffa07a.svg" width="16" height="16" alt=""> `#ffa07a` | <img src="assets/palette/80594c.svg" width="16" height="16" alt=""> `#80594c` (coral 40% + night) |
+| Secondary text | <img src="assets/palette/d2ab96.svg" width="16" height="16" alt=""> `#d2ab96` | Umber <img src="assets/palette/4d424b.svg" width="16" height="16" alt=""> `#4d424b` |
+| Links, accent | Coral <img src="assets/palette/ffa07a.svg" width="16" height="16" alt=""> `#ffa07a` | <img src="assets/palette/684c43.svg" width="16" height="16" alt=""> `#684c43` (coral 29% + night) |
+| Placeholders, comments | <img src="assets/palette/ba9987.svg" width="16" height="16" alt=""> `#ba9987` | <img src="assets/palette/5d4f54.svg" width="16" height="16" alt=""> `#5d4f54` (bark 73% + night) |
+| Field borders | <img src="assets/palette/947b70.svg" width="16" height="16" alt=""> `#947b70` | <img src="assets/palette/826c6d.svg" width="16" height="16" alt=""> `#826c6d` (bark 87% + blush) |
+| Error text | <img src="assets/palette/e78182.svg" width="16" height="16" alt=""> `#e78182` | <img src="assets/palette/75444b.svg" width="16" height="16" alt=""> `#75444b` (ember 41% + night) |
 
 Trilium disables its own light/dark switch for custom themes, and its automatic mode only follows the operating system. That is why the light variant is a second theme you pick in **Options → Appearance**, instead of a mode of the first one. In a light theme Trilium also stops inverting PDF pages in handwriting notes.
 
@@ -68,7 +79,7 @@ Trilium disables its own light/dark switch for custom themes, and its automatic 
 
 - **Chrome.** Note tree, launch bar, tabs, menus, modals, toasts, quick search, scrollbars, buttons, inputs, and the native title bar. Menus and tooltips are opaque, so the desktop does not show through them.
 - **Text notes.** Headings, quotes, tables, highlights, find-in-note, and highlight.js tokens, all in the Ferra palette.
-- **Code notes.** CodeMirror 6 gutters, active line, caret, and selection.
+- **Code notes.** CodeMirror 6 gutters, active line, caret, and selection. Syntax colors are not part of the theme: they come from the code-note color scheme chosen in Trilium (VS Code by default).
 - **Boards.** Columns and cards use Ferra surfaces. A note color is mixed into those surfaces so a column stays recognizable and the rest of the palette holds.
 - **Spreadsheets.** Univer menus, dropdowns, tooltips, dialogs, buttons, and the zoom slider use the Ferra surfaces. The grid is blended onto night. The blue cell selection is set by Univer's JavaScript theme and stays blue.
 - **Elsewhere.** Calendar, admonitions, search-syntax coloring, logs, database space usage, note badges, switches, and the dark Excalidraw canvas.
@@ -79,7 +90,7 @@ Note color (`.with-hue`) is cleared in quick-edit dialogs, calendars, tooltips, 
 ## Requirements
 
 - TriliumNext, with the Next theme available. The stylesheet overrides Next variables under `#trilium-app` and `:root:root`, because `theme-next-dark.css` is loaded after a custom theme and would otherwise win on equal specificity.
-- Optional fonts. The interface asks for **ShureTechMono Nerd Font**. Code asks for **FiraCode Nerd Font**, then **Fira Code**. If neither is installed, the UI falls back to the system monospace font.
+- Optional fonts. The interface asks for **ShureTechMono Nerd Font**. Code, headings, the note title, and bold text ask for **FiraCode Nerd Font**, then **Fira Code**, because ShureTechMono has a single weight. If neither is installed, the UI falls back to the system monospace font.
 
 ## Install
 

@@ -37,15 +37,19 @@
   --ferra-bark:  #6f5d63;   /* unchanged: bark (4.3) */
   --ferra-blush: #2b292d;   /* text: night (10.0) */
   --ferra-muted: #4d424b;   /* secondary text: umber (6.6) */
-  --ferra-faint: #7f6b62;   /* placeholder: faint, unchanged (3.5) */
-  --ferra-coral: #80594c;   /* coral 40% + night (4.2) */
-  --ferra-rose:  #785f68;   /* rose 38% + night (4.0) */
-  --ferra-sage:  #616157;   /* sage 40% + night (4.4) */
-  --ferra-sage-dim: #5f5e51;   /* sage-dim 45% + night */
-  --ferra-honey: #726644;   /* honey 35% + night (3.9) */
-  --ferra-mist:  #6d6c75;   /* mist 40% + night (3.6) */
-  --ferra-ember: #985158;   /* ember 60% + night (4.0) */
-  --ferra-red-dim: #934a52; /* red-dim 70% + night */
+  /* Text accents: each reaches 4.5 on the paper, the surfaces and the
+     code blocks (the darkest of the three) */
+  --ferra-faint: #5d4f54;   /* placeholder, comments: bark 73% + night (5.4) */
+  --ferra-coral: #684c43;   /* coral 29% + night (5.4) */
+  --ferra-rose:  #5e4c54;   /* rose 25% + night (5.5) */
+  --ferra-sage:  #53534c;   /* sage 30% + night (5.4) */
+  --ferra-sage-dim: #545249;   /* sage-dim 35% + night (5.4) */
+  --ferra-honey: #59513c;   /* honey 23% + night (5.5) */
+  --ferra-mist:  #535158;   /* mist 24% + night (5.4) */
+  --ferra-ember: #75444b;   /* ember 41% + night (5.4) */
+  --ferra-error: #75444b;   /* same as ember: already readable here */
+  --ferra-red-dim: #7a4249; /* red-dim 53% + night (5.4) */
+  --ferra-line:  #826c6d;   /* field border: bark 87% + blush (3.4) */
 }
 
 /* ─── 2. Next theme variables that are not ferra variables ──────────── */
