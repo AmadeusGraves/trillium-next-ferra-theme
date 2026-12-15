@@ -19,33 +19,33 @@ Official names and values, from the [Ferra README](https://github.com/casperstor
 
 | Name | Hex | Use in this theme |
 | --- | --- | --- |
-| Night | `#2b292d` | Window and editor background |
-| Ash | `#383539` | Panels, cards, inputs, menus |
-| Umber | `#4d424b` | Selection and active items |
-| Bark | `#6f5d63` | Focus rings, tree expanders |
-| Mist | `#d1d1e0` | Kept on the palette. Interface text uses blush |
-| Sage | `#b1b695` | Success, tips, done tasks |
-| Blush | `#fecdb2` | Text and caret |
-| Coral | `#ffa07a` | Links and focus accents |
-| Rose | `#f6b6c9` | Keywords and secondary accents |
-| Ember | `#e06b75` | Errors and destructive actions |
-| Honey | `#f5d76e` | Warnings and search highlights |
+| Night | <img src="assets/palette/2b292d.svg" width="16" height="16" alt=""> `#2b292d` | Window and editor background |
+| Ash | <img src="assets/palette/383539.svg" width="16" height="16" alt=""> `#383539` | Panels, cards, inputs, menus |
+| Umber | <img src="assets/palette/4d424b.svg" width="16" height="16" alt=""> `#4d424b` | Selection and active items |
+| Bark | <img src="assets/palette/6f5d63.svg" width="16" height="16" alt=""> `#6f5d63` | Focus rings, tree expanders |
+| Mist | <img src="assets/palette/d1d1e0.svg" width="16" height="16" alt=""> `#d1d1e0` | Kept on the palette. Interface text uses blush |
+| Sage | <img src="assets/palette/b1b695.svg" width="16" height="16" alt=""> `#b1b695` | Success, tips, done tasks |
+| Blush | <img src="assets/palette/fecdb2.svg" width="16" height="16" alt=""> `#fecdb2` | Text and caret |
+| Coral | <img src="assets/palette/ffa07a.svg" width="16" height="16" alt=""> `#ffa07a` | Links and focus accents |
+| Rose | <img src="assets/palette/f6b6c9.svg" width="16" height="16" alt=""> `#f6b6c9` | Keywords and secondary accents |
+| Ember | <img src="assets/palette/e06b75.svg" width="16" height="16" alt=""> `#e06b75` | Errors and destructive actions |
+| Honey | <img src="assets/palette/f5d76e.svg" width="16" height="16" alt=""> `#f5d76e` | Warnings and search highlights |
 
 A few values come from the official terminal ports and are used the same way:
 
 | Name | Hex | Source |
 | --- | --- | --- |
-| Black | `#1f1e20` | Alacritty normal black. Code blocks and shadows |
-| Red (dim) | `#c05862` | Alacritty normal red |
-| Sage (dim) | `#9f9f7c` | Alacritty bright green |
+| Black | <img src="assets/palette/1f1e20.svg" width="16" height="16" alt=""> `#1f1e20` | Alacritty normal black. Code blocks and shadows |
+| Red (dim) | <img src="assets/palette/c05862.svg" width="16" height="16" alt=""> `#c05862` | Alacritty normal red |
+| Sage (dim) | <img src="assets/palette/9f9f7c.svg" width="16" height="16" alt=""> `#9f9f7c` | Alacritty bright green |
 
 Muted text, placeholders, and hover are precomputed mixes, because the note-map canvas does not understand `color-mix()`:
 
 | Token | Hex | Mix |
 | --- | --- | --- |
-| Muted | `#ae8f7f` | Blush 62% over night |
-| Faint | `#7f6b62` | Blush 40% over night |
-| Hover | `#504748` | Ash 88% with blush 12% |
+| Muted | <img src="assets/palette/ae8f7f.svg" width="16" height="16" alt=""> `#ae8f7f` | Blush 62% over night |
+| Faint | <img src="assets/palette/7f6b62.svg" width="16" height="16" alt=""> `#7f6b62` | Blush 40% over night |
+| Hover | <img src="assets/palette/504748.svg" width="16" height="16" alt=""> `#504748` | Ash 88% with blush 12% |
 
 ## Light variant
 
@@ -53,14 +53,14 @@ Ferra has no official light palette, so the light variant is built from the Ferr
 
 | Role | Dark | Light |
 | --- | --- | --- |
-| Paper | Night `#2b292d` | Blush `#fecdb2` |
-| Surfaces | Ash `#383539` | `#f0c2aa` (blush 90% + bark) |
-| Code blocks | Black `#1f1e20` | `#e9bca6` (blush 85% + bark) |
-| Hover | `#504748` | `#e1b7a2` (blush 80% + bark) |
-| Selection, borders | Umber `#4d424b` | `#d6ae9c` (blush 72% + bark) |
-| Text | Blush `#fecdb2` | Night `#2b292d` |
-| Secondary text | `#ae8f7f` | Umber `#4d424b` |
-| Links, accent | Coral `#ffa07a` | `#80594c` (coral 40% + night) |
+| Paper | Night <img src="assets/palette/2b292d.svg" width="16" height="16" alt=""> `#2b292d` | Blush <img src="assets/palette/fecdb2.svg" width="16" height="16" alt=""> `#fecdb2` |
+| Surfaces | Ash <img src="assets/palette/383539.svg" width="16" height="16" alt=""> `#383539` | <img src="assets/palette/f0c2aa.svg" width="16" height="16" alt=""> `#f0c2aa` (blush 90% + bark) |
+| Code blocks | Black <img src="assets/palette/1f1e20.svg" width="16" height="16" alt=""> `#1f1e20` | <img src="assets/palette/e9bca6.svg" width="16" height="16" alt=""> `#e9bca6` (blush 85% + bark) |
+| Hover | <img src="assets/palette/504748.svg" width="16" height="16" alt=""> `#504748` | <img src="assets/palette/e1b7a2.svg" width="16" height="16" alt=""> `#e1b7a2` (blush 80% + bark) |
+| Selection, borders | Umber <img src="assets/palette/4d424b.svg" width="16" height="16" alt=""> `#4d424b` | <img src="assets/palette/d6ae9c.svg" width="16" height="16" alt=""> `#d6ae9c` (blush 72% + bark) |
+| Text | Blush <img src="assets/palette/fecdb2.svg" width="16" height="16" alt=""> `#fecdb2` | Night <img src="assets/palette/2b292d.svg" width="16" height="16" alt=""> `#2b292d` |
+| Secondary text | <img src="assets/palette/ae8f7f.svg" width="16" height="16" alt=""> `#ae8f7f` | Umber <img src="assets/palette/4d424b.svg" width="16" height="16" alt=""> `#4d424b` |
+| Links, accent | Coral <img src="assets/palette/ffa07a.svg" width="16" height="16" alt=""> `#ffa07a` | <img src="assets/palette/80594c.svg" width="16" height="16" alt=""> `#80594c` (coral 40% + night) |
 
 Trilium disables its own light/dark switch for custom themes, and its automatic mode only follows the operating system. That is why the light variant is a second theme you pick in **Options → Appearance**, instead of a mode of the first one. In a light theme Trilium also stops inverting PDF pages in handwriting notes.
 
