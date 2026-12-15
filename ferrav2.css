@@ -1,51 +1,148 @@
 /* ════════════════════════════════════════════════════════════════════
  *  FERRA v2 — TriliumNext
  *  Base: #appThemeBase=next-dark
- *  Paleta oficial: https://github.com/casperstorm/ferra (README + ports
- *  alacritty/ghostty). Solo se usan esos colores; las transparencias y
- *  mezclas se derivan de ellos, nunca colores nuevos.
+ *  Official palette: https://github.com/casperstorm/ferra (README +
+ *  alacritty/ghostty ports). Only those colours are used; alpha and
+ *  mixes are derived from them, never new colours.
  *
- *  Color de nota (.with-hue): en modales y paneles se neutraliza; en el
- *  tablero se mezcla con los fondos ferra (§ 5).
+ *  Note colour (.with-hue): neutralised in modals and panels; on the
+ *  board it is mixed with the ferra backgrounds (§ 5).
  *  Doc: https://docs.triliumnotes.org/user-guide/theme-development/
- *  Tras editar: cerrar y abrir Trilium (el CSS del tema queda en caché).
+ *  After editing: close and reopen Trilium (theme CSS is cached).
  * ════════════════════════════════════════════════════════════════════ */
 
-/* ─── 1. Paleta oficial ferra ─────────────────────────────────────── */
+/* ─── 0. PROTOCOL — read before changing this theme ─────────────────
+ *
+ *  Audience: any person or AI that edits this file. Follow these rules
+ *  so every change looks like the rest of the theme and stays
+ *  understandable.
+ *
+ *  P1. FILE MAP
+ *     0  Protocol (this block)
+ *     1  Official ferra palette + precomputed derived colours
+ *     2  Trilium "Next" theme variables (first place to change colours)
+ *     3  Note tree          4  Neutralise per-note colour tints
+ *     5  Board / Kanban     6  Text notes (CKEditor, highlight.js)
+ *     7  Code notes (CodeMirror 6)
+ *     8  Menus and buttons  8b Note map (canvas, style-resolver spans)
+ *     9  Note colours in dark mode   10 Canvas (Excalidraw)
+ *     11 Floating button bars (incl. geo map)
+ *     12 Search and filter fields    13 Generic field border
+ *     14 Spreadsheet (Univer)
+ *     New component → new numbered section at the end, and add it here.
+ *
+ *  P2. PALETTE — never introduce a new colour
+ *     - Use only the --ferra-* variables of section 1. Mixes and alpha
+ *       are allowed only when derived from them (color-mix).
+ *     - A new derived colour goes in section 1 as precomputed hex with
+ *       its formula in a comment (canvas code cannot read color-mix()).
+ *     - Hex literals only where the doc or a canvas requires them
+ *       (native title bar, 8b) and they must equal a palette value.
+ *
+ *  P3. COLOUR ROLES — pick by role, not by look
+ *     night  page / modal / floating-panel background
+ *     ash    raised surfaces: menus, dropdowns, tooltips, cards,
+ *            inputs, secondary buttons, modal footer
+ *     umber  selected / active item, 1px borders and separators
+ *     bark   focus outline, slider and switch tracks, pressed state
+ *     hover  background on :hover ONLY (warm). Never a resting state.
+ *     blush  text, icons, primary button background, slider fill
+ *     coral  links, primary-button hover, accent text
+ *     muted  secondary text   faint  placeholder / disabled
+ *     ember / honey / sage / rose  semantic: danger / highlight /
+ *            success / keyword. Not for decoration.
+ *     Rule of thumb: umber reads as purple to the user — never use it
+ *     for hover; never use the hover colour for something static.
+ *
+ *  P4. STATES — every interactive element must define all of them
+ *     rest            its role colour (P3)
+ *     :hover          --ferra-hover background, blush text
+ *     :focus-visible  same as hover, or bark outline for fields
+ *     active/selected umber background, blush text
+ *     disabled        faint text, no hover
+ *     Highlights driven by :focus alone must not persist after the
+ *     pointer leaves (see Univer menus in 14): use :hover/:focus-visible.
+ *
+ *  P5. CONSISTENCY — copy an existing Trilium equivalent
+ *     Before styling a component, find its Trilium counterpart and
+ *     match it: modal ↔ confirm dialogs; tooltip ↔ --tooltip-*;
+ *     menu ↔ --menu-*; slider ↔ .slider (8); button ↔ .btn-primary /
+ *     command buttons (8); floating bar ↔ .tn-overlay-control-group
+ *     (11): night background + 1px umber border on all four sides.
+ *
+ *  P6. HOW TO OVERRIDE (in this order of preference)
+ *     a. A Trilium variable in section 2.
+ *     b. A scoped variable on the component (e.g. --geo-map-panel-*).
+ *     c. A direct rule. Prefix with :root to beat Trilium specificity.
+ *     - :root:root is required for variables: theme-next-dark.css and
+ *       Univer's <style> load AFTER this file.
+ *     - !important only when the original rule uses it (Univer
+ *       dark: classes, CKEditor, Bootstrap utilities).
+ *     - Third-party Tailwind-like classes (Univer) contain ":" "!" "["
+ *       — target them with [class~="exact-class"], never escaped dots.
+ *     - Canvas content cannot be styled with CSS: use the library's
+ *       hooks (8b style-resolver) or a blend mode (14 grid).
+ *     - Do not change a third-party colour scale entry to fix one
+ *       element: it changes every element using it. Target the element.
+ *
+ *  P7. SELECTOR PITFALLS
+ *     - In ":is(...):not(...)" keep "):not(" together. A line break
+ *       or space before ":not" becomes a descendant combinator.
+ *     - Exclude elements that already have their own style (:not / :where)
+ *       instead of fighting them with higher specificity later.
+ *
+ *  P8. COMMENTS — every block starts with one, in English
+ *     Say: which component (with a visible example, e.g. the button
+ *     label), what the original colours were and why that was wrong,
+ *     and which rule of P3/P5 the fix follows. Keep comments short.
+ *
+ *  P9. WORKFLOW FOR A NEW FIX
+ *     1. Identify the element: sample the screenshot pixel colour and
+ *        map it to the palette; find its classes in Trilium's bundle
+ *        (LC_ALL=C grep -a on /usr/lib/trilium/resources/app.asar).
+ *     2. Find where the colour comes from (variable, class, canvas).
+ *     3. Decide the role (P3) and the Trilium equivalent (P5).
+ *     4. Override with the least invasive method (P6), in the right
+ *        section, with a comment (P8). Edit only that block.
+ *     5. Restart Trilium (theme CSS is cached) and check rest, hover,
+ *        focus, active, disabled, and a note with a colour (.with-hue).
+ * ──────────────────────────────────────────────────────────────── */
+
+/* ─── 1. Official ferra palette ─────────────────────────────────────── */
 :root {
-  --ferra-night: #2b292d;   /* fondo */
+  --ferra-night: #2b292d;   /* background */
   --ferra-ash:   #383539;
-  --ferra-umber: #4d424b;   /* selección */
+  --ferra-umber: #4d424b;   /* selection */
   --ferra-bark:  #6f5d63;
   --ferra-mist:  #d1d1e0;
   --ferra-sage:  #b1b695;
-  --ferra-blush: #fecdb2;   /* texto y cursor */
+  --ferra-blush: #fecdb2;   /* text and cursor */
   --ferra-coral: #ffa07a;
   --ferra-rose:  #f6b6c9;
   --ferra-ember: #e06b75;
   --ferra-honey: #f5d76e;
 
-  /* ANSI de los ports oficiales */
+  /* ANSI colours from the official ports */
   --ferra-black:     #1f1e20;
   --ferra-red-dim:   #c05862;
   --ferra-sage-dim:  #9f9f7c;
 
-  /* Derivados, precalculados en hex (el canvas del mapa de notas no
-     entiende color-mix() y lo pinta negro):
+  /* Derived colours, precomputed as hex (the note map canvas does not
+     understand color-mix() and paints it black):
      muted = blush 62% + night · faint = blush 40% + night */
   --ferra-muted:  #ae8f7f;
   --ferra-faint:  #7f6b62;
-  --ferra-hover:  #504748;   /* ash 88% + blush 12%: hover cálido, sin tinte morado */
+  --ferra-hover:  #504748;   /* ash 88% + blush 12%: warm hover, no purple tint */
   --ferra-coral-a20: color-mix(in srgb, var(--ferra-coral) 20%, transparent);
   --ferra-coral-a45: color-mix(in srgb, var(--ferra-coral) 45%, transparent);
 
   --ferra-radius: 6px;
 }
 
-/* ─── 2. Variables del tema Next ──────────────────────────────────── */
-/* :root:root y no :root — Trilium carga theme-next-dark.css DESPUÉS de
-   este tema; con la misma especificidad sus valores ganarían en todo lo
-   que queda fuera de #trilium-app (modales, menús, resultados…). */
+/* ─── 2. Next theme variables ───────────────────────────────────────── */
+/* :root:root, not :root — Trilium loads theme-next-dark.css AFTER this
+   theme; with equal specificity its values would win everywhere
+   outside #trilium-app (modals, menus, results…). */
 #trilium-app,
 :root:root {
   --theme-style: dark;
@@ -53,7 +150,7 @@
   --native-titlebar-background: var(--ferra-ash);
   --window-background-color-bgfx: var(--ferra-night);
 
-  /* Tipografía */
+  /* Typography */
   --main-font-family: "ShureTechMono Nerd Font", ui-monospace, monospace;
   --tree-font-family: var(--main-font-family);
   --detail-font-family: var(--main-font-family);
@@ -80,7 +177,7 @@
   --tool-dialog-background-color: var(--ferra-night);
   --tool-dialog-shadow-color: var(--ferra-black);
 
-  /* Botones */
+  /* Buttons */
   --button-text-color: var(--ferra-blush);
   --button-background-color: var(--ferra-ash);
   --button-border-color: var(--ferra-umber);
@@ -89,7 +186,7 @@
 
   --cmd-button-background-color: var(--ferra-ash);
   --cmd-button-text-color: var(--ferra-blush);
-  --cmd-button-hover-background-color: var(--ferra-hover);   /* igual que el hover del árbol */
+  --cmd-button-hover-background-color: var(--ferra-hover);   /* same as the tree hover */
   --cmd-button-hover-text-color: var(--ferra-blush);
   --cmd-button-shadow-color: var(--ferra-black);
   --cmd-button-icon-color: var(--ferra-blush);
@@ -104,13 +201,13 @@
   --button-group-active-button-color: var(--ferra-blush);
   --button-group-active-button-shadow-color: var(--ferra-black);
 
-  --icon-button-hover-background: var(--ferra-hover);   /* flechas del calendario, tool buttons */
+  --icon-button-hover-background: var(--ferra-hover);   /* calendar arrows, tool buttons */
   --icon-button-hover-color: var(--ferra-blush);
   --opaque-icon-button-background: var(--ferra-ash);
   --opaque-icon-button-hover-background-color: var(--ferra-hover);
   --opaque-icon-button-backdrop-filter: none;
 
-  /* Formularios */
+  /* Forms */
   --input-background-color: var(--ferra-ash);
   --input-text-color: var(--ferra-blush);
   --input-placeholder-color: var(--ferra-faint);
@@ -124,8 +221,8 @@
   --input-action-button-color: var(--ferra-muted);
   --input-action-button-hover: var(--ferra-blush);
 
-  /* Variables sueltas con colores fijos de Trilium */
-  --launcher-pane-text-color: var(--ferra-blush);   /* títulos de Opciones */
+  /* Standalone variables with hard-coded Trilium colours */
+  --launcher-pane-text-color: var(--ferra-blush);   /* Options headings */
   --danger-color: var(--ferra-ember);
   --primary-button-text-color: var(--ferra-night);
   --collection-filter-clear-color: var(--ferra-blush);
@@ -147,13 +244,13 @@
   --select-group-heading-text-color: var(--ferra-muted);
   --select-arrow-svg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='transparent' stroke='%23fecdb2' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/></svg>");
 
-  /* Enlaces: coral (ferra lo usa en el hueco "blue" del ANSI) */
+  /* Links: coral (ferra uses it in the ANSI "blue" slot) */
   --link-color: var(--ferra-coral);
   --link-hover-background: var(--ferra-coral-a20);
   --link-hover-color: var(--ferra-coral);
   --link-selection-outline-color: var(--ferra-coral-a45);
 
-  /* Hover / activo */
+  /* Hover / active */
   --hover-item-text-color: var(--ferra-blush);
   --hover-item-background-color: var(--ferra-hover);
   --hover-item-border-color: transparent;
@@ -161,7 +258,7 @@
   --active-item-background-color: var(--ferra-umber);
   --active-item-border-color: transparent;
 
-  /* Menús: opacos (con transparencia se veía el fondo del escritorio) */
+  /* Menus: opaque (with transparency the desktop showed through) */
   --menu-text-color: var(--ferra-blush);
   --menu-background-color: var(--ferra-ash);
   --menu-background-color-no-backdrop: var(--ferra-ash);
@@ -180,7 +277,7 @@
   --grouped-background-color: var(--ferra-night);
   --grouped-card-background-color: var(--ferra-ash);
 
-  /* Modales */
+  /* Modals */
   --modal-backdrop-color: var(--ferra-black);
   --modal-shadow-color: var(--ferra-black);
   --modal-border-color: var(--ferra-umber);
@@ -198,7 +295,7 @@
   --toast-text-color: var(--ferra-blush);
   --toast-close-button-background: var(--ferra-umber);
 
-  /* Búsqueda rápida */
+  /* Quick search */
   --quick-search-background: var(--ferra-night);
   --quick-search-color: var(--ferra-muted);
   --quick-search-hover-background: var(--ferra-hover);
@@ -210,7 +307,7 @@
   --quick-search-result-fuzzy-highlight-color: var(--ferra-coral);
   --quick-search-item-delimiter-color: var(--ferra-umber);
 
-  /* Árbol */
+  /* Tree */
   --left-pane-collapsed-border-color: var(--ferra-black);
   --left-pane-background-color: var(--ferra-ash);
   --left-pane-text-color: var(--ferra-blush);
@@ -219,17 +316,17 @@
   --left-pane-item-selected-background: var(--ferra-umber);
   --left-pane-item-selected-color: var(--ferra-blush);
   --left-pane-item-selected-shadow: none;
-  --left-pane-item-selected-shadow-size: 0; /* mismo caja que el hover (Next usa inset 2px) */
+  --left-pane-item-selected-shadow-size: 0; /* same box as the hover (Next uses inset 2px) */
   --left-pane-item-action-button-background: var(--ferra-bark);
   --left-pane-item-action-button-color: var(--ferra-blush);
   --left-pane-item-action-button-hover-background: var(--ferra-blush);
   --left-pane-peek-background: var(--ferra-ash);
 
-  /* Lanzadores */
+  /* Launchers */
   --launcher-pane-vert-background-color: var(--ferra-ash);
   --launcher-pane-vert-text-color: var(--ferra-blush);
   --launcher-pane-vert-button-hover-color: var(--ferra-blush);
-  --launcher-pane-vert-button-hover-background: var(--ferra-hover);   /* igual que el hover del árbol */
+  --launcher-pane-vert-button-hover-background: var(--ferra-hover);   /* same as the tree hover */
   --launcher-pane-vert-button-hover-shadow: none;
   --launcher-pane-vert-background-color-bgfx: var(--ferra-ash);
 
@@ -253,7 +350,7 @@
   --center-pane-vert-layout-background-color-bgfx: var(--ferra-night);
   --center-pane-horiz-layout-background-color-bgfx: var(--ferra-night);
 
-  /* Panel derecho */
+  /* Right pane */
   --right-pane-background-color: var(--ferra-night);
   --right-pane-background-color-bgfx: var(--ferra-night);
   --right-pane-heading-color: var(--ferra-muted);
@@ -267,7 +364,7 @@
   --gutter-color: transparent;
   --gutter-hover-color: var(--ferra-bark);
 
-  /* Pestañas */
+  /* Tabs */
   --tab-close-button-hover-background: var(--ferra-ember);
   --tab-close-button-hover-color: var(--ferra-night);
   --active-tab-background-color: var(--ferra-night);
@@ -286,7 +383,7 @@
   --new-tab-button-hover-background: var(--ferra-hover);
   --new-tab-button-hover-color: var(--ferra-blush);
 
-  /* Barras, insignias, iconos */
+  /* Bars, badges, icons */
   --alert-bar-background: var(--ferra-umber);
   --badge-background-color: var(--ferra-umber);
   --badge-text-color: var(--ferra-blush);
@@ -309,22 +406,22 @@
   --scrollbar-thumb-hover-color: var(--ferra-bark);
   --scrollbar-background-color: transparent;
 
-  /* Código */
+  /* Code */
   --code-block-box-shadow: 0 0 0 1px var(--ferra-ash);
   --inline-code-background-color: var(--ferra-ash);
   --inline-code-border-color: var(--ferra-umber);
   --inline-code-hover-background-color: var(--ferra-hover);
 
-  /* Tarjetas */
+  /* Cards */
   --card-background-color: var(--ferra-ash);
   --card-background-hover-color: var(--ferra-hover);
   --card-border-color: transparent;
   --card-box-shadow: none;
 
-  /* Calendario / línea temporal */
+  /* Calendar / timeline */
   --calendar-color: var(--ferra-blush);
   --calendar-day-hover-background: var(--ferra-hover);
-  --calendar-day-highlight-background: var(--ferra-umber);   /* día con nota; umber = acento, no hover */
+  --calendar-day-highlight-background: var(--ferra-umber);   /* day with a note; umber = accent, not hover */
   --calendar-day-selected-background: var(--ferra-blush);
   --calendar-day-selected-color: var(--ferra-night);
   --calendar-coll-event-background-color: var(--ferra-umber);
@@ -335,7 +432,7 @@
   --timeline-connector-color: var(--ferra-umber);
   --timeline-connector-active-color: var(--ferra-bark);
 
-  /* Tooltips (opacos) */
+  /* Tooltips (opaque) */
   --tooltip-background-color: var(--ferra-ash);
   --tooltip-foreground-color: var(--ferra-blush);
   --tooltip-shadow-color: var(--ferra-black);
@@ -345,7 +442,7 @@
   --tooltip-kbd-border: var(--ferra-night);
   --note-tooltip-background-color: var(--ferra-ash);
 
-  /* Ayuda */
+  /* Help */
   --help-background-color: var(--ferra-ash);
   --help-card-heading-color: var(--ferra-muted);
   --help-kbd-shortcut-color: var(--ferra-blush);
@@ -368,21 +465,21 @@
   --admonition-caution-accent-color: var(--ferra-ember);
   --admonition-warning-accent-color: var(--ferra-honey);
 
-  /* Colecciones */
+  /* Collections */
   --note-list-view-icon-color: var(--ferra-blush);
   --note-list-view-content-background: var(--ferra-ash);
   --note-list-view-search-result-highlight-color: var(--ferra-honey);
 
-  /* Tareas */
+  /* Tasks */
   --task-checkbox-without-state-background: var(--ferra-umber);
   --task-checkbox-without-state-hover-background: var(--ferra-bark);
-  --task-checkbox-with-state-background: var(--ferra-rose);   /* estados sin color propio, como «?» */
+  --task-checkbox-with-state-background: var(--ferra-rose);   /* states without their own colour, such as "?" */
   --task-checkbox-done-color: var(--ferra-sage-dim);
   --task-checkbox-done-hover-color: var(--ferra-sage);
   --task-checkbox-unknown-state-color: var(--ferra-ember);
   --task-checkbox-glyph-color: var(--ferra-night);
 
-  /* Sintaxis de búsqueda */
+  /* Search syntax */
   --search-label-color: var(--ferra-coral);
   --search-relation-color: var(--ferra-rose);
   --search-negation-color: var(--ferra-ember);
@@ -413,7 +510,7 @@
   --log-error-line-background-color: color-mix(in srgb, var(--ferra-ember) 12%, transparent);
   --log-warning-line-background-color: color-mix(in srgb, var(--ferra-honey) 10%, transparent);
 
-  /* Uso de espacio (Opciones → Base de datos) */
+  /* Space usage (Options → Database) */
   --space-usage-body-color: var(--ferra-blush);
   --space-usage-attachments-color: var(--ferra-honey);
   --space-usage-revisions-color: var(--ferra-sage);
@@ -421,8 +518,8 @@
   --space-usage-treemap-cell-background: var(--ferra-ash);
   --space-usage-donut-track-color: var(--ferra-umber);
 
-  /* Insignias de nota (solo lectura, compartida, plantilla…): Trilium
-     trae azules, morados y turquesas fijos */
+  /* Note badges (read-only, shared, template…): Trilium ships fixed
+     blues, purples and teals */
   --badge-temporaraily-editable-background-color: color-mix(in srgb, var(--ferra-sage) 35%, var(--ferra-night));
   --badge-read-only-background-color: color-mix(in srgb, var(--ferra-ember) 40%, var(--ferra-night));
   --badge-office-preview-background-color: var(--ferra-umber);
@@ -437,7 +534,7 @@
 
   --help-card-shadow: none;
 
-  /* Tablero (base; los tintes por nota se anulan en § 5) */
+  /* Board (base; per-note tints are overridden in § 5) */
   --board-column-background: var(--ferra-ash);
   --board-inbox-item-background: var(--ferra-night);
   --board-inbox-item-hover-background: var(--ferra-hover);
@@ -458,18 +555,18 @@
   --board-item-hover-shadow: none;
 }
 
-/* Barra de título nativa: la doc pide fijarla en body y en hex (se lee
-   al abrir la ventana, no se actualiza en caliente) */
+/* Native title bar: the doc asks to set it on body and in hex (read
+   when the window opens, not updated live) */
 body {
   --native-titlebar-background: #383539;
   --native-titlebar-foreground: #fecdb2;
 }
 
-/* ─── 3. Árbol ────────────────────────────────────────────────────── */
-/* Mismo ancho (el del contenido) en hover y selección: el «+» de Next
-   ensanchaba el nodo al aparecer; lo sacamos del flujo y reservamos
-   padding. Un hueco vertical evita que dos pastillas vecinas formen
-   frontera continua. */
+/* ─── 3. Tree ─────────────────────────────────────────────────────── */
+/* Same width (the content's) on hover and selection: Next's "+"
+   widened the node when it appeared; it is taken out of the flow and
+   padding is reserved. A vertical gap stops two neighbouring pills
+   from forming one continuous edge. */
 :is(#left-pane, .tree-popup-sidebar) span.fancytree-node {
   position: relative;
   box-sizing: border-box;
@@ -484,8 +581,11 @@ body {
   transform: translateY(-50%);
   margin-inline: 0 !important;
 }
+/* Selected node title: blush by default, but the note colour wins when
+   the note has one (.tinted defines --custom-color), as in Trilium. A
+   plain blush here hid the colour chosen in "Set note colour". */
 #left-pane span.fancytree-node.fancytree-active .fancytree-title {
-  color: var(--ferra-blush);
+  color: var(--custom-color, var(--ferra-blush));
 }
 #left-pane span.fancytree-expander {
   color: var(--ferra-bark);
@@ -494,8 +594,8 @@ body {
   color: var(--ferra-blush);
 }
 
-/* ─── 4. Neutralizar tintes por color de nota ─────────────────────── */
-/* Modal de edición rápida, hojas y paneles incrustados */
+/* ─── 4. Neutralise per-note colour tints ─────────────────────────── */
+/* Quick edit modal, sheets and embedded panels */
 body .quick-edit-dialog-wrapper.with-hue,
 body .calendar-event-sheet.with-hue,
 body .tn-embedded-note-sheet.with-hue {
@@ -540,9 +640,10 @@ body .board-column h3 {
 }
 
 /* ─── 5. Tablero / Kanban ─────────────────────────────────────────── */
-/* Sin color de nota: superficies ferra. Con color de nota (.with-hue):
-   el tono que eliges se mezcla con los fondos ferra en vez del hsl()
-   saturado de Trilium, así se distingue pero no rompe la paleta. */
+/* Without a note colour: ferra surfaces. With a note colour
+   (.with-hue): the chosen hue is mixed with the ferra backgrounds
+   instead of Trilium's saturated hsl(), so it stands out without
+   breaking the palette. */
 #trilium-app .board-view-container .board-column,
 #trilium-app .board-view-container .board-column.with-hue {
   background-color: var(--ferra-ash);
@@ -577,7 +678,7 @@ body .board-column h3 {
   background-color: var(--ferra-umber);
   color: var(--ferra-blush);
 }
-/* Columna con color */
+/* Coloured column */
 #trilium-app .board-view-container .board-column.with-hue {
   background-color: color-mix(in srgb, hsl(var(--board-column-custom-hue) 45% 60%) 14%, var(--ferra-ash));
 }
@@ -585,7 +686,7 @@ body .board-column h3 {
   color: color-mix(in srgb, hsl(var(--board-column-custom-hue) 60% 75%) 55%, var(--ferra-blush));
 }
 
-/* Tarjeta con color (propio o heredado de la columna) */
+/* Coloured card (own colour or inherited from the column) */
 #trilium-app .board-view-container .board-note.with-hue,
 #trilium-app .board-view-container .board-column.with-hue .board-note {
   background-color: color-mix(in srgb, hsl(var(--board-item-hue) 45% 60%) 16%, var(--ferra-night));
@@ -602,8 +703,8 @@ body .board-column h3 {
   background-color: var(--ferra-umber);
 }
 
-/* ─── 6. Notas de texto ───────────────────────────────────────────── */
-/* Todos los títulos en blush, como el resto del texto */
+/* ─── 6. Text notes ───────────────────────────────────────────────── */
+/* All headings in blush, like the rest of the text */
 .ck-content :is(h1, h2, h3, h4, h5, h6):where(:not(.excalidraw *)) { color: var(--ferra-blush); }
 
 .ck-content blockquote {
@@ -620,7 +721,7 @@ body .board-column h3 {
 .ck-content pre code,
 .ck-content pre code.hljs { color: var(--ferra-blush); }
 
-/* highlight.js con la paleta ferra */
+/* highlight.js with the ferra palette */
 .ck-content pre code .hljs-comment,
 .ck-content pre code .hljs-quote          { color: var(--ferra-bark); font-style: italic; }
 .ck-content pre code .hljs-keyword,
@@ -669,7 +770,7 @@ body .board-column h3 {
   color: var(--ferra-night) !important;
 }
 
-/* ─── 7. Notas de código (CodeMirror 6) ───────────────────────────── */
+/* ─── 7. Code notes (CodeMirror 6) ────────────────────────────────── */
 .cm-editor .cm-gutters {
   background-color: var(--ferra-night) !important;
   border-right: 1px solid var(--ferra-ash) !important;
@@ -692,7 +793,7 @@ body .board-column h3 {
   outline: 1px solid var(--ferra-bark);
 }
 
-/* ─── 8. Menús y botones ──────────────────────────────────────────── */
+/* ─── 8. Menus and buttons ───────────────────────────────────────────── */
 body.desktop .dropdown-menu::before { backdrop-filter: none; }
 .dropdown-menu { background-color: var(--ferra-ash) !important; }
 
@@ -703,13 +804,12 @@ body.desktop .dropdown-menu::before { backdrop-filter: none; }
 }
 .btn-primary:hover { background-color: var(--ferra-coral) !important; border-color: var(--ferra-coral) !important; }
 
-/* Botones de comando (Cancelar, secundarios, pequeños, CKEditor): el tema
-   Next no les pone border, solo una sombra 1px 1px abajo a la derecha; con
-   fondo ash sobre ash no se veían los bordes de arriba ni de la izquierda.
-   Fondo ash en reposo (night se fundía con el fondo en otras zonas),
-   hover igual que el del árbol y sin sombra, como el resto de botones.
-   Los grupos de botones (:root div.btn-group button.btn…) tienen más
-   especificidad y siguen transparentes. */
+/* Command buttons (Cancel, secondary, small, CKEditor): the Next theme
+   gives them no border, only a 1px 1px shadow at the bottom right; ash
+   on ash hid the top and left edges. Ash at rest (night blended into
+   the background elsewhere), hover like the tree and no shadow, like
+   the other buttons. Button groups (:root div.btn-group button.btn…)
+   have higher specificity and stay transparent. */
 :root :is(button.btn.btn-secondary,
           button.btn.btn-sm:not(.select-button):not(.btn-primary),
           button.btn.btn-success,
@@ -723,15 +823,15 @@ body.desktop .dropdown-menu::before { backdrop-filter: none; }
   --cmd-button-hover-background-color: var(--ferra-hover);
   box-shadow: none;
 }
-/* El pie de los modales es ash: ahí el botón va en night para no fundirse */
+/* The modal footer is ash: there the button is night so it does not blend in */
 :root .modal-footer :is(button.btn.btn-secondary,
                         button.btn.btn-sm:not(.select-button):not(.btn-primary),
                         button.btn.btn-success) {
   --cmd-button-background-color: var(--ferra-night);
 }
 
-/* Interruptores: el tema Next los redefine en div.switch-widget con
-   --cmd-button-background-color (ash = mismo color que la tarjeta) */
+/* Switches: the Next theme redefines them on div.switch-widget with
+   --cmd-button-background-color (ash = same colour as the card) */
 body div.switch-widget,
 :root body .ck.ck-switchbutton {
   --switch-off-track-background: var(--ferra-bark);
@@ -740,30 +840,30 @@ body div.switch-widget,
   --switch-on-thumb-background: var(--ferra-night);
 }
 
-/* Deslizadores (input.slider): el carril usa --cmd-button-background-color
-   (ash = mismo color que la tarjeta) y no se veía hasta dónde llega */
+/* Sliders (input.slider): the track uses --cmd-button-background-color
+   (ash = same colour as the card) and the fill level was not visible */
 :root body .slider {
   --slider-track-background: var(--ferra-bark);
   --slider-fill-background: var(--ferra-blush);
   --slider-thumb-background: var(--ferra-blush);
 }
 
-/* Tarjetas de lista/rejilla: Trilium les añade contrast(105%) al pasar
-   el ratón, que satura el tono */
+/* List/grid cards: Trilium adds contrast(105%) on hover, which
+   saturates the hue */
 .note-list .note-book-card:hover { filter: none; }
 
-/* Títulos de Opciones */
+/* Options headings */
 .options-section h4 {
   color: var(--ferra-blush);
 }
 
-/* Fechas de Cambios recientes: coral (#ffa07a, el naranja de ferra) para
-   que se distingan de las entradas */
+/* Recent changes dates: coral (#ffa07a, ferra's orange) so they stand
+   apart from the entries */
 .recent-changes-content > div > b {
   color: var(--ferra-coral);
 }
 
-/* Insignias: el texto es #fff fijo en Trilium */
+/* Badges: Trilium hard-codes the text as #fff */
 .note-badges .ext-badge:not(.outline):not(.attribute-badge) {
   color: var(--ferra-blush);
 }
@@ -771,33 +871,267 @@ body div.switch-widget,
   color: var(--ferra-night);
 }
 
-/* ─── 8b. Mapa de notas (canvas) ───────────────────────────────── */
-/* Trilium lee estos <span> ocultos para pintar el grafo:
-   .style-resolver            → líneas, flechas y etiquetas de relación
-   -background                → icono de los nodos que tienen color
-   -anchor / -anchor-icon     → relleno e icono de los nodos sin color */
+/* ─── 8b. Note map (canvas) ─────────────────────────────────── */
+/* Trilium reads these hidden <span>s to paint the graph:
+   .style-resolver            → links, arrows and relation labels
+   -background                → icon of nodes that have a colour
+   -anchor / -anchor-icon     → fill and icon of nodes without colour */
 .style-resolver { color: #ae8f7f !important; }
 .style-resolver .style-resolver-background  { color: #2b292d !important; }
 .style-resolver .style-resolver-anchor      { color: #fecdb2 !important; }
 .style-resolver .style-resolver-anchor-icon { color: #2b292d !important; }
 
-/* ─── 9. Colores de nota en modo oscuro ───────────────────────────── */
+/* ─── 9. Note colours in dark mode ────────────────────────────────── */
 .use-note-color { --custom-color: var(--dark-theme-custom-color); }
 
-/* ─── 10. Lienzo ──────────────────────────────────────────────────── */
+/* ─── 10. Canvas (Excalidraw) ──────────────────────────────────────────────────── */
 .excalidraw.theme--dark {
   --island-bg-color: var(--ferra-ash) !important;
   --button-hover-bg: var(--ferra-hover) !important;
 }
 
-/* ─── 11. Escritura a mano: barras flotantes ──────────────────────── */
-/* Las barras (herramientas, grosor/colores y zoom) son grupos
-   .tn-overlay-control-group con fondo --overlay-button-background (ash)
-   y flotan sobre el margen ash que rodea la hoja: se fundían. Fondo night
-   y borde umber en los cuatro lados (Trilium solo pone 1px abajo y a la
-   derecha, con --overlay-button-shadow-color). */
-.handwriting-container .tn-overlay-control-group {
+/* ─── 11. Floating button bars ────────────────────────────────────── */
+/* Handwriting, mind map, relation map, note map, presentation… all
+   use .tn-overlay-control-group with --overlay-button-background (ash)
+   and a black border only at the bottom and right: they blended into
+   the background. Night background and umber border on all four
+   sides, the same in every note type. */
+.tn-overlay-control-group {
   --overlay-button-background: var(--ferra-night);
   --overlay-button-shadow-color: var(--ferra-umber);
   border: 1px solid var(--ferra-umber);
+}
+
+/* Geo map: Trilium paints buttons, search box, scale and attribution
+   with --geo-map-panel-* (66 % of menu/tooltip = translucent ash;
+   without blur it looked dirty over the map). Same style as the rest:
+   opaque night and umber border. :root raises specificity above
+   .geo-map-container.dark, which redefines background and border. */
+:root .geo-map-container,
+:root .geo-map-container.dark {
+  --geo-map-panel-fill: 100%;
+  --geo-map-panel-background: var(--ferra-night);
+  --geo-map-panel-text-color: var(--ferra-blush);
+  --geo-map-panel-border-color: var(--ferra-umber);
+  --geo-map-panel-hover-background: var(--ferra-hover);
+  --geo-map-panel-hover-text-color: var(--ferra-blush);
+  --geo-map-panel-active-background: var(--ferra-umber);
+  --geo-map-panel-active-text-color: var(--ferra-blush);
+}
+/* The search box is not a .tn-overlay-control-group, so Trilium gives
+   it no border. Same umber border as the other floating bars. */
+:root .geo-map-container .geo-search-toolbar {
+  border: 1px solid var(--ferra-umber);
+}
+
+/* ─── 12. Search and filter fields without border ─────────────────── */
+/* Collection filter: --quick-search-background (night) on night with a
+   fixed transparent border: invisible. Umber border only at rest, so
+   .active (blush) and :focus-within (bark) still win regardless of
+   CSS load order. */
+.collection-filter:not(.active):not(:focus-within) {
+  border-color: var(--ferra-umber);
+}
+
+/* Options search (and the font/item pickers): borderless ash input on
+   ash. */
+.settings-search .settings-search-input {
+  border: 1px solid var(--ferra-umber);
+}
+
+/* Menu filter: ash field inside the ash menu. Night background, like
+   the modal footer buttons, and umber border. */
+.tn-menu-filter-box.tn-input-field {
+  background-color: var(--ferra-night);
+  border: 1px solid var(--ferra-umber);
+}
+.tn-menu-filter-box.tn-input-field:focus-within {
+  border-color: var(--ferra-bark);
+}
+
+/* ─── 13. Generic field border ────────────────────────────────── */
+/* The Next theme removes the border (border: unset) from every field,
+   dropdown and .input-group and gives them an ash background: on
+   Options cards, menus, modal footers, promoted attributes and ash
+   panels they were invisible. 1px inner umber line (inset box-shadow,
+   takes no space and does not shift layout). On focus it is removed
+   and Trilium's bark outline remains. Excluded: fields inside an
+   .input-group (the group carries the line), fields with their own
+   style (§ 12, geo map, quick search), the note title and the canvas. */
+:root :is(input:not([type]), input[type="text"], input[type="number"],
+          input[type="password"], input[type="url"], input[type="email"],
+          input[type="tel"], input[type="date"], input[type="time"],
+          input[type="datetime-local"], textarea,
+          .ck.ck-math-input > .ck-mathlive-container,
+          .tn-input-field, .input-group, .ck.ck-input-color,
+          select, .select-button.dropdown-toggle.btn,
+          .ck.ck-labeled-field-view__input-wrapper > .ck.ck-dropdown > button.ck.ck-dropdown__button,
+          .ck.ck-emoji__skin-tone > .ck.ck-dropdown > button.ck.ck-dropdown__button
+    ):not(:focus):not(:focus-within):not(.ck-on
+    ):not(.note-title):not(.tn-menu-filter-box
+    ):not(:where(.input-group, .ck-input-color, .tn-field, .tn-input-field,
+                  .collection-filter, .quick-search, .geo-search-toolbar,
+                  .settings-search, .excalidraw) *) {
+  box-shadow: inset 0 0 0 1px var(--ferra-umber);
+}
+
+/* ─── 14. Spreadsheet (Univer) ───────────────────────────────── */
+/* Univer does not read Trilium variables: it uses its --univer-gray-*
+   scale (0 white → 900 near black; in dark mode high numbers =
+   backgrounds and low = text) and --univer-primary-* (blue). They are
+   set in a :root <style> added after the theme: hence :root:root.
+   Only affects toolbar, formula bar, footer, menus and dialogs. The
+   grid is canvas: Univer inverts its light theme in code and CSS
+   cannot reach it. */
+:root:root {
+  --univer-gray-0:   var(--ferra-blush);
+  --univer-gray-50:  var(--ferra-blush);
+  --univer-gray-100: var(--ferra-blush);
+  --univer-gray-200: var(--ferra-blush);
+  --univer-gray-300: var(--ferra-muted);
+  --univer-gray-400: var(--ferra-faint);
+  --univer-gray-500: var(--ferra-bark);
+  --univer-gray-600: var(--ferra-umber);
+  --univer-gray-700: var(--ferra-hover);
+  --univer-gray-800: var(--ferra-ash);
+  --univer-gray-900: var(--ferra-night);
+  --univer-gray-1000: var(--ferra-black);
+
+  /* Accent: like active items in the rest of the theme (umber/bark with
+     blush text). primary-600 is the background of buttons, checkboxes
+     and active tabs with gray-0 (blush) text on top. */
+  --univer-primary-50:  var(--ferra-umber);
+  --univer-primary-100: var(--ferra-umber);
+  --univer-primary-200: var(--ferra-umber);
+  --univer-primary-300: var(--ferra-bark);
+  --univer-primary-400: var(--ferra-bark);
+  --univer-primary-500: var(--ferra-faint);   /* button hover */
+  --univer-primary-600: var(--ferra-bark);
+  --univer-primary-700: var(--ferra-umber);   /* pressed */
+  --univer-primary-800: var(--ferra-umber);
+  --univer-primary-900: var(--ferra-umber);
+}
+/* Dropdowns and popovers (e.g. the name box one): Univer gives them a
+   gray-700 background, which is the hover colour here, so they looked
+   permanently hovered. Ash background, like Trilium menus; the hover
+   of their items (next rule) wins by specificity. */
+:root [class~="dark:!univer-bg-gray-700"] {
+  background-color: var(--ferra-ash) !important;
+}
+/* Button tooltips (e.g. "Strikethrough (Ctrl+Shift+X)"): in dark mode
+   Univer inverts them (gray-100 background = blush, gray-900 text =
+   night). Same as Trilium tooltips: ash background, blush text. The
+   arrow is ash too. */
+:root [class~="univer-z-[1081]"][class~="dark:!univer-bg-gray-100"] {
+  background-color: var(--tooltip-background-color) !important;
+  color: var(--tooltip-foreground-color) !important;
+  box-shadow: 0 2px 8px var(--tooltip-shadow-color) !important;
+  filter: none !important;
+}
+:root [class~="univer-rotate-45"][class~="dark:!univer-bg-gray-100"] {
+  background-color: var(--tooltip-background-color) !important;
+}
+/* Hover: some Univer buttons use gray-600 or light primary on hover
+   (umber, reads as purple). Only on :hover, the same warm hover as the
+   rest of Trilium; the resting state is unchanged. */
+:root :is([class~="dark:hover:!univer-bg-gray-600"],
+          [class~="hover:univer-bg-primary-50"],
+          [class~="hover:univer-bg-primary-100"],
+          [class~="dark:hover:!univer-bg-primary-800"]):hover {
+  background-color: var(--ferra-hover) !important;
+}
+/* Dropdown menu items (Paste, font size, text rotation…): Univer
+   highlights them on :focus in umber, and focus stays on the last item
+   after the pointer leaves. Highlight only under the pointer or from
+   the keyboard (:focus-visible), with the same warm hover. */
+:root :is([class~="dark:focus:!univer-bg-gray-600"],
+          [class~="dark:data-[state=open]:!univer-bg-gray-600"]):focus:not(:hover):not(:focus-visible):not([data-state="open"]) {
+  background-color: transparent !important;
+}
+:root [class~="dark:focus:!univer-bg-gray-600"]:is(:hover, :focus-visible),
+:root [class~="dark:data-[state=open]:!univer-bg-gray-600"][data-state="open"] {
+  background-color: var(--ferra-hover) !important;
+}
+/* primary-600 is also a text colour (active ribbon tab, active sheet,
+   active icons): bark on night would be unreadable. The text uses the
+   theme's default colour (blush), not coral. */
+:root :is([class~="univer-text-primary-300"], [class~="!univer-text-primary-300"],
+          [class~="univer-text-primary-400"], [class~="univer-text-primary-500"],
+          [class~="univer-text-primary-600"], [class~="univer-text-primary-700"],
+          [class~="dark:!univer-text-primary-300"], [class~="dark:univer-text-primary-300"]) {
+  color: var(--ferra-blush) !important;
+}
+
+/* Univer dialogs (e.g. "Delete spreadsheet"): gray-700 background,
+   gray-400 text (faint, barely readable) and a bark primary button.
+   Same as Trilium modals (delete confirmation, etc.): night
+   background, umber border, blush text and a blush primary button
+   with night text (coral hover). Cancel is already ash with an umber
+   border, like secondary buttons. */
+:root [class~="univer-z-[1080]"][class~="univer-max-w-lg"][class~="dark:!univer-bg-gray-700"] {
+  background-color: var(--modal-background-color) !important;
+  color: var(--ferra-blush) !important;
+  border: 1px solid var(--modal-border-color);
+  box-shadow: 0 8px 24px var(--modal-shadow-color) !important;
+}
+:root [class~="univer-bg-primary-600"][class~="univer-border-primary-600"] {
+  background-color: var(--ferra-blush) !important;
+  border-color: var(--ferra-blush) !important;
+  color: var(--ferra-night) !important;
+}
+:root [class~="univer-bg-primary-600"][class~="univer-border-primary-600"]:hover {
+  background-color: var(--ferra-coral) !important;
+  border-color: var(--ferra-coral) !important;
+}
+
+/* Footer zoom slider (and the image transparency one): gray-600 track
+   (umber), primary-500 fill (faint), gray-800 thumb (ash) and gray-500
+   −/+ icons (bark): it all looked disabled. Same as Trilium sliders
+   (§ 8): bark track, blush fill and thumb, and blush icons like the
+   rest of the bar. */
+:root :is([role="track"], [data-u-comp="sheet-image-transparency-slider-track"]) {
+  background-color: var(--ferra-bark) !important;
+}
+:root :is([role="track"], [data-u-comp="sheet-image-transparency-slider-track"]) > [class~="univer-bg-primary-500"],
+:root :is([role="track"], [data-u-comp="sheet-image-transparency-slider-track"]) > [role="slider"] {
+  background-color: var(--ferra-blush) !important;
+}
+:root [data-u-comp="zoom-reset"] > span {
+  background-color: var(--ferra-blush) !important;
+  border-color: var(--ferra-night) !important;
+}
+:root div:has(> div > div > [role="track"]) > button [class~="univer-text-gray-500"] {
+  color: var(--ferra-blush) !important;
+}
+:root div:has(> div > div > [role="track"]) > button:disabled [class~="univer-text-gray-500"] {
+  color: var(--ferra-faint) !important;
+}
+
+/* Umber line under the title (.title-row.note-split-title): title and
+   sheet ribbon are both night now and the line split the bar in two.
+   Trilium already removes it for collections (type-book). */
+.note-split.type-spreadsheet .title-row {
+  border-bottom: 0 !important;
+}
+
+/* Grid (canvas): Univer inverts its light theme and paints near-black
+   headers (#040506) and cell lines darker than the background
+   (#27272c, invisible). The cell background is transparent. With a
+   "screen" blend over night: header black becomes night, lines lighten
+   to an umber tone (~#4b4a51) and light text stays light. The canvas
+   parent gets a night background so the blend has something to mix
+   with.
+   Known limitation (accepted): the cell selection, its header marks
+   and the row/column highlight stay blue. Univer takes them from the
+   JS theme passed at start-up (setTheme), not from CSS. A hue-rotate
+   filter was rejected because it also shifts coloured cells. Do not
+   try to fix it from this theme. */
+.note-detail-spreadsheet {
+  isolation: isolate;
+}
+.note-detail-spreadsheet :has(> canvas) {
+  background-color: var(--ferra-night);
+}
+.note-detail-spreadsheet canvas {
+  mix-blend-mode: screen;
 }
