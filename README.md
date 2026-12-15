@@ -25,12 +25,12 @@ Official names and values, from the [Ferra README](https://github.com/casperstor
 | --- | --- | --- |
 | Night | <img src="assets/palette/2b292d.svg" width="16" height="16" alt=""> `#2b292d` | Window and editor background |
 | Ash | <img src="assets/palette/383539.svg" width="16" height="16" alt=""> `#383539` | Panels, cards, inputs, menus |
-| Umber | <img src="assets/palette/4d424b.svg" width="16" height="16" alt=""> `#4d424b` | Selection and active items |
+| Umber | <img src="assets/palette/4d424b.svg" width="16" height="16" alt=""> `#4d424b` | Borders, separators, badges |
 | Bark | <img src="assets/palette/6f5d63.svg" width="16" height="16" alt=""> `#6f5d63` | Slider and switch tracks, pressed state, decorative lines. Never text |
 | Mist | <img src="assets/palette/d1d1e0.svg" width="16" height="16" alt=""> `#d1d1e0` | Kept on the palette. Interface text uses blush |
 | Sage | <img src="assets/palette/b1b695.svg" width="16" height="16" alt=""> `#b1b695` | Success, tips, done tasks |
 | Blush | <img src="assets/palette/fecdb2.svg" width="16" height="16" alt=""> `#fecdb2` | Text and caret |
-| Coral | <img src="assets/palette/ffa07a.svg" width="16" height="16" alt=""> `#ffa07a` | Links, focus rings, bar of the selected note |
+| Coral | <img src="assets/palette/ffa07a.svg" width="16" height="16" alt=""> `#ffa07a` | Code and search syntax |
 | Rose | <img src="assets/palette/f6b6c9.svg" width="16" height="16" alt=""> `#f6b6c9` | Keywords and secondary accents |
 | Ember | <img src="assets/palette/e06b75.svg" width="16" height="16" alt=""> `#e06b75` | Error accents and code tokens. Error text uses the lighter mix below |
 | Honey | <img src="assets/palette/f5d76e.svg" width="16" height="16" alt=""> `#f5d76e` | Warnings and search highlights |
@@ -47,11 +47,13 @@ Muted text, placeholders, field borders, error text, and hover are precomputed m
 
 | Token | Hex | Mix |
 | --- | --- | --- |
-| Muted | <img src="assets/palette/d2ab96.svg" width="16" height="16" alt=""> `#d2ab96` | Blush 79% over night. Secondary text |
+| Muted | <img src="assets/palette/d2ab96.svg" width="16" height="16" alt=""> `#d2ab96` | Blush 79% over night. Secondary text, focus rings, bar of the selected note |
 | Faint | <img src="assets/palette/ba9987.svg" width="16" height="16" alt=""> `#ba9987` | Blush 68% over night. Placeholders, code comments, line numbers |
+| Accent | <img src="assets/palette/d98b6c.svg" width="16" height="16" alt=""> `#d98b6c` | Coral 82% over night. Links, menu icons |
+| Selected | <img src="assets/palette/5c504f.svg" width="16" height="16" alt=""> `#5c504f` | Ash 82% with blush 18%. Selected and active items |
 | Line | <img src="assets/palette/947b70.svg" width="16" height="16" alt=""> `#947b70` | Blush 50% over night. Field borders |
 | Error | <img src="assets/palette/e78182.svg" width="16" height="16" alt=""> `#e78182` | Ember 78% with blush. Error text |
-| Hover | <img src="assets/palette/504748.svg" width="16" height="16" alt=""> `#504748` | Ash 88% with blush 12% |
+| Hover | <img src="assets/palette/484143.svg" width="16" height="16" alt=""> `#484143` | Ash 92% with blush 8% |
 
 Text reaches a WCAG contrast of at least 4.5:1 on the page, panels, and code blocks; field borders and focus rings reach 3:1. Disabled controls are dimmer on purpose.
 
@@ -64,11 +66,13 @@ Ferra has no official light palette, so the light variant is built from the Ferr
 | Paper | Night <img src="assets/palette/2b292d.svg" width="16" height="16" alt=""> `#2b292d` | Blush <img src="assets/palette/fecdb2.svg" width="16" height="16" alt=""> `#fecdb2` |
 | Surfaces | Ash <img src="assets/palette/383539.svg" width="16" height="16" alt=""> `#383539` | <img src="assets/palette/f0c2aa.svg" width="16" height="16" alt=""> `#f0c2aa` (blush 90% + bark) |
 | Code blocks | Black <img src="assets/palette/1f1e20.svg" width="16" height="16" alt=""> `#1f1e20` | <img src="assets/palette/e9bca6.svg" width="16" height="16" alt=""> `#e9bca6` (blush 85% + bark) |
-| Hover | <img src="assets/palette/504748.svg" width="16" height="16" alt=""> `#504748` | <img src="assets/palette/e1b7a2.svg" width="16" height="16" alt=""> `#e1b7a2` (blush 80% + bark) |
-| Selection, borders | Umber <img src="assets/palette/4d424b.svg" width="16" height="16" alt=""> `#4d424b` | <img src="assets/palette/d6ae9c.svg" width="16" height="16" alt=""> `#d6ae9c` (blush 72% + bark) |
+| Hover | <img src="assets/palette/484143.svg" width="16" height="16" alt=""> `#484143` | <img src="assets/palette/e1b7a2.svg" width="16" height="16" alt=""> `#e1b7a2` (blush 80% + bark) |
+| Borders | Umber <img src="assets/palette/4d424b.svg" width="16" height="16" alt=""> `#4d424b` | <img src="assets/palette/d6ae9c.svg" width="16" height="16" alt=""> `#d6ae9c` (blush 72% + bark) |
+| Selection | <img src="assets/palette/5c504f.svg" width="16" height="16" alt=""> `#5c504f` | <img src="assets/palette/d6ae9c.svg" width="16" height="16" alt=""> `#d6ae9c` (blush 72% + bark) |
 | Text | Blush <img src="assets/palette/fecdb2.svg" width="16" height="16" alt=""> `#fecdb2` | Night <img src="assets/palette/2b292d.svg" width="16" height="16" alt=""> `#2b292d` |
 | Secondary text | <img src="assets/palette/d2ab96.svg" width="16" height="16" alt=""> `#d2ab96` | Umber <img src="assets/palette/4d424b.svg" width="16" height="16" alt=""> `#4d424b` |
-| Links, accent | Coral <img src="assets/palette/ffa07a.svg" width="16" height="16" alt=""> `#ffa07a` | <img src="assets/palette/684c43.svg" width="16" height="16" alt=""> `#684c43` (coral 29% + night) |
+| Links, accent | <img src="assets/palette/d98b6c.svg" width="16" height="16" alt=""> `#d98b6c` | <img src="assets/palette/684c43.svg" width="16" height="16" alt=""> `#684c43` (coral 29% + night) |
+| Focus ring, bar of the selected note | <img src="assets/palette/d2ab96.svg" width="16" height="16" alt=""> `#d2ab96` | <img src="assets/palette/684c43.svg" width="16" height="16" alt=""> `#684c43` (coral 29% + night) |
 | Placeholders, comments | <img src="assets/palette/ba9987.svg" width="16" height="16" alt=""> `#ba9987` | <img src="assets/palette/5d4f54.svg" width="16" height="16" alt=""> `#5d4f54` (bark 73% + night) |
 | Field borders | <img src="assets/palette/947b70.svg" width="16" height="16" alt=""> `#947b70` | <img src="assets/palette/826c6d.svg" width="16" height="16" alt=""> `#826c6d` (bark 87% + blush) |
 | Error text | <img src="assets/palette/e78182.svg" width="16" height="16" alt=""> `#e78182` | <img src="assets/palette/75444b.svg" width="16" height="16" alt=""> `#75444b` (ember 41% + night) |

@@ -33,7 +33,8 @@
   --ferra-ash:   #f0c2aa;   /* surfaces: blush 90% + bark */
   --ferra-black: #e9bca6;   /* code blocks, backdrop: blush 85% + bark */
   --ferra-hover: #e1b7a2;   /* hover: blush 80% + bark */
-  --ferra-umber: #d6ae9c;   /* selection and borders: blush 72% + bark */
+  --ferra-umber: #d6ae9c;   /* borders: blush 72% + bark */
+  --ferra-selected: #d6ae9c;   /* selection: same as umber, already warm here */
   --ferra-bark:  #6f5d63;   /* unchanged: bark (4.3) */
   --ferra-blush: #2b292d;   /* text: night (10.0) */
   --ferra-muted: #4d424b;   /* secondary text: umber (6.6) */
@@ -41,6 +42,8 @@
      code blocks (the darkest of the three) */
   --ferra-faint: #5d4f54;   /* placeholder, comments: bark 73% + night (5.4) */
   --ferra-coral: #684c43;   /* coral 29% + night (5.4) */
+  --ferra-accent: #684c43;  /* same as coral: already quiet here */
+  --ferra-focus:  #684c43;
   --ferra-rose:  #5e4c54;   /* rose 25% + night (5.5) */
   --ferra-sage:  #53534c;   /* sage 30% + night (5.4) */
   --ferra-sage-dim: #545249;   /* sage-dim 35% + night (5.4) */
