@@ -85,7 +85,7 @@ Trilium disables its own light/dark switch for custom themes, and its automatic 
 - **Text notes.** Headings, quotes, tables, highlights, find-in-note, and highlight.js tokens, all in the Ferra palette.
 - **Code notes.** CodeMirror 6 gutters, active line, caret, and selection. Syntax colors are not part of the theme: they come from the code-note color scheme chosen in Trilium (VS Code by default).
 - **Boards.** Columns and cards use Ferra surfaces. A note color is mixed into those surfaces so a column stays recognizable and the rest of the palette holds.
-- **Spreadsheets.** Univer menus, dropdowns, tooltips, dialogs, buttons, and the zoom slider use the Ferra surfaces. The grid is blended onto night. The blue cell selection is set by Univer's JavaScript theme and stays blue.
+- **Spreadsheets.** Univer menus, dropdowns, tooltips, dialogs, buttons, and the zoom slider use the Ferra surfaces. An SVG filter repaints the grid itself: headers, lines, scrollbars, text, and the cell selection follow the theme, and the colors you give to cells stay as they are. Only the display changes, not the saved note. Row and column headers keep Univer's own font.
 - **Elsewhere.** Calendar, admonitions, search-syntax coloring, logs, database space usage, note badges, switches, and the dark Excalidraw canvas.
 - **Note map.** Relation lines, anchors, and node fills are set with plain hex, which is what the canvas reader accepts.
 
