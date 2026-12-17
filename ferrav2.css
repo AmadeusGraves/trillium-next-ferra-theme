@@ -952,6 +952,38 @@ body div.switch-widget,
   color: var(--ferra-night);
 }
 
+/* Status bar buttons (language, paths, attributes, backlinks, info):
+   flat at rest, all alike. Two kinds of button share the bar, and
+   Trilium treats them differently: those that open a menu also match
+   the dropdown field rules, with a 3px outline that shrinks on click
+   and stays after closing; the attributes button does not. One set of
+   states for all, with the fill only and no animation: hover, then
+   selected while open. The Vim badge keeps its own style. */
+:root .status-bar > .status-bar-main-row > .actions-row .btn:not(.vim-mode-badge),
+:root .status-bar > .status-bar-main-row > .actions-row .btn:not(.vim-mode-badge):focus {
+  background: none;
+  border-radius: 4px;
+  outline: none;
+  transition: none;
+}
+:root .status-bar > .status-bar-main-row > .actions-row .btn:not(.vim-mode-badge):hover {
+  background: var(--ferra-hover);
+}
+:root .status-bar > .status-bar-main-row > .actions-row .btn:not(.vim-mode-badge):is(.active, .show) {
+  background: var(--ferra-selected);
+}
+/* Keyboard focus only, inside the button: outside, the window edge
+   cuts it. */
+:root .status-bar > .status-bar-main-row > .actions-row .btn:not(.vim-mode-badge):focus-visible {
+  outline: 2px solid var(--ferra-focus);
+  outline-offset: -2px;
+}
+/* Icon-only button (note info): Trilium leaves a space and an empty
+   text after the icon. Take that space back so the icon is centred. */
+:root .status-bar > .status-bar-main-row > .actions-row .btn > .text:empty {
+  margin-inline-start: -1ch;
+}
+
 /* ─── 8b. Note map (canvas) ─────────────────────────────────── */
 /* Trilium reads these hidden <span>s to paint the graph:
    .style-resolver            → links, arrows and relation labels
@@ -1039,8 +1071,9 @@ body div.switch-widget,
    when shadows are turned off in Options → Appearance). On focus it is removed
    and Trilium's outline (focus) remains. Excluded: fields inside an
    .input-group (the group carries the line), fields with their own
-   style (§ 12, geo map, quick search), the note title, the canvas and
-   the fields inside the spreadsheet bars (§ 14). */
+   style (§ 12, geo map, quick search), the note title, the canvas, the
+   status bar buttons (§ 8: they share the class of the dropdown fields)
+   and the fields inside the spreadsheet bars (§ 14). */
 :root :is(input:not([type]), input[type="text"], input[type="number"],
           input[type="password"], input[type="url"], input[type="email"],
           input[type="tel"], input[type="date"], input[type="time"],
@@ -1054,7 +1087,8 @@ body div.switch-widget,
     ):not(.note-title):not(.tn-menu-filter-box
     ):not(:where(.input-group, .ck-input-color, .tn-field, .tn-input-field,
                   .collection-filter, .quick-search, .geo-search-toolbar,
-                  .settings-search, .excalidraw, [data-u-comp="defined-name"],
+                  .settings-search, .excalidraw, .status-bar,
+                  [data-u-comp="defined-name"],
                   [class~="[&_input]:!univer-bg-transparent"]) *) {
   outline: 1px solid var(--ferra-line);
   outline-offset: -1px;
