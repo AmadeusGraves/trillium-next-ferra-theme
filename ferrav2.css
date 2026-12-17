@@ -432,7 +432,7 @@
   --overlay-button-backdrop-filter: none;
 
   --bottom-panel-background-color: var(--ferra-ash);
-  --bottom-panel-title-bar-background-color: var(--ferra-umber);
+  --bottom-panel-title-bar-background-color: var(--ferra-ash);
   --status-bar-border-color: var(--ferra-ash);
 
   /* Scrollbar: umber on night was barely visible. Bark at rest, like
@@ -982,6 +982,47 @@ body div.switch-widget,
    text after the icon. Take that space back so the icon is centred. */
 :root .status-bar > .status-bar-main-row > .actions-row .btn > .text:empty {
   margin-inline-start: -1ch;
+}
+
+/* Bottom panels (note attributes, similar notes): the title bar was
+   umber (reads as purple) and left the help and close buttons as dark
+   discs on it. It is ash now (§ 2), like the panel, with a separator. */
+:root .bottom-panel .bottom-panel-title-bar {
+  border-bottom: 1px solid var(--ferra-umber);
+}
+/* The panel ends in the status bar, same colour: no rounded corner. */
+:root .bottom-panel .bottom-panel-content {
+  border-end-start-radius: 0;
+}
+/* "Edit in the sidebar": a secondary action, not a text link. Muted,
+   and on hover the same fill as the buttons beside it (Trilium's
+   highlight overlapped the help button). */
+:root .bottom-panel .bottom-panel-title-bar a.status-bar-sidebar-link {
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: var(--ferra-muted);
+}
+:root .bottom-panel .bottom-panel-title-bar a.status-bar-sidebar-link:hover {
+  background: var(--ferra-hover);
+  box-shadow: none;
+  color: var(--ferra-blush);
+}
+:root .bottom-panel .bottom-panel-title-bar a.status-bar-sidebar-link:hover .status-bar-sidebar-link-text {
+  text-decoration: none;
+}
+/* Keyboard focus inside: outside it would touch the help button. */
+:root .bottom-panel .bottom-panel-title-bar a.status-bar-sidebar-link:focus-visible {
+  outline: 2px solid var(--ferra-focus);
+  outline-offset: -2px;
+}
+/* "Inherited attributes" label: half opacity did not reach 4.5. */
+:root .status-bar > .attribute-list .attributes-panel-label {
+  color: var(--ferra-faint);
+  opacity: 1;
+}
+/* Add and save buttons: same size as close, so they line up with it. */
+:root .status-bar > .attribute-list .attribute-editor-buttons .tn-tool-button {
+  --icon-button-size: 24px;
 }
 
 /* ─── 8b. Note map (canvas) ─────────────────────────────────── */
