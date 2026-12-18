@@ -401,7 +401,7 @@
   --tab-close-button-hover-color: var(--ferra-night);
   --active-tab-background-color: var(--ferra-night);
   --active-tab-hover-background-color: var(--ferra-night);
-  --active-tab-icon-color: var(--ferra-blush);
+  --active-tab-icon-color: var(--ferra-coral);   /* accent mark (coral: 7.2) */
   --active-tab-text-color: var(--ferra-blush);
   --active-tab-shadow: none;
   --active-tab-dragging-shadow: 0 4px 12px var(--ferra-black);
@@ -559,7 +559,7 @@
   --badge-snippet-background-color: var(--ferra-selected);
   --badge-template-background-color: color-mix(in srgb, var(--ferra-honey) 28%, var(--ferra-night));
   --badge-template-text-color: var(--ferra-blush);
-  --badge-clipped-note-background-color: color-mix(in srgb, var(--ferra-coral) 32%, var(--ferra-night));
+  --badge-clipped-note-background-color: var(--ferra-selected);   /* coral read as orange */
   --badge-doc-url-background-color: color-mix(in srgb, var(--ferra-sage) 25%, var(--ferra-ash));
   --badge-execute-background-color: color-mix(in srgb, var(--ferra-rose) 30%, var(--ferra-night));
   --badge-active-content-background-color: var(--ferra-selected);
@@ -618,6 +618,12 @@ body {
    plain blush here hid the colour chosen in "Set note colour". */
 #left-pane span.fancytree-node.fancytree-active .fancytree-title {
   color: var(--custom-color, var(--ferra-blush));
+}
+/* Icon of the selected note: coral accent, like the active tab icon.
+   Coral and not the muted accent: on the selected row the accent gave
+   2.9, coral 3.9. The note colour still wins. */
+:is(#left-pane, .tree-popup-sidebar) span.fancytree-node.fancytree-active .fancytree-custom-icon {
+  color: var(--custom-color, var(--ferra-coral));
 }
 /* Hidden-notes counter and the "unhoist" button on the selected note:
    same colour as the row, so they would vanish. Night there. */
@@ -970,6 +976,25 @@ body div.switch-widget,
    apart from the entries */
 .recent-changes-content > div > b {
   color: var(--ferra-accent);
+}
+
+/* Calendar: days being selected for a new event. Trilium tints them
+   with the link colour (orange); selection tone instead, as in the
+   tree. */
+:root:root .calendar-view { --fc-forma-highlight: var(--ferra-selected); }
+
+/* Options > Shortcuts: Trilium marks the shortcut being recorded and
+   the active filter with the link colour (orange). Focus border for
+   the first, selection background for the second, like the other
+   pressed buttons. */
+:root .shortcuts-options-section .shortcut-recorder.recording {
+  color: var(--ferra-blush);
+  border-color: var(--ferra-focus);
+}
+:root .shortcut-header-filter .icon-action.active {
+  --icon-button-color: var(--ferra-blush);
+  color: var(--ferra-blush);
+  background: var(--ferra-selected);
 }
 
 /* Dates under the note title: Trilium fades them to half opacity, which
