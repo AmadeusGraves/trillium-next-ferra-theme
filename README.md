@@ -25,7 +25,7 @@ Official names and values, from the [Ferra README](https://github.com/casperstor
 | --- | --- | --- |
 | Night | <img src="assets/palette/2b292d.svg" width="16" height="16" alt=""> `#2b292d` | Window and editor background |
 | Ash | <img src="assets/palette/383539.svg" width="16" height="16" alt=""> `#383539` | Panels, cards, inputs, menus |
-| Umber | <img src="assets/palette/4d424b.svg" width="16" height="16" alt=""> `#4d424b` | Borders, separators, badges |
+| Umber | <img src="assets/palette/4d424b.svg" width="16" height="16" alt=""> `#4d424b` | Borders and separators |
 | Bark | <img src="assets/palette/6f5d63.svg" width="16" height="16" alt=""> `#6f5d63` | Slider and switch tracks, pressed state, decorative lines. Never text |
 | Mist | <img src="assets/palette/d1d1e0.svg" width="16" height="16" alt=""> `#d1d1e0` | Kept on the palette. Interface text uses blush |
 | Sage | <img src="assets/palette/b1b695.svg" width="16" height="16" alt=""> `#b1b695` | Success, tips, done tasks |
@@ -48,9 +48,9 @@ Muted text, placeholders, field borders, error text, and hover are precomputed m
 | Token | Hex | Mix |
 | --- | --- | --- |
 | Muted | <img src="assets/palette/d2ab96.svg" width="16" height="16" alt=""> `#d2ab96` | Blush 79% over night. Secondary text, focus rings, bar of the selected note |
-| Faint | <img src="assets/palette/ba9987.svg" width="16" height="16" alt=""> `#ba9987` | Blush 68% over night. Placeholders, code comments, line numbers |
+| Faint | <img src="assets/palette/ba9987.svg" width="16" height="16" alt=""> `#ba9987` | Blush 68% over night. Placeholders, dates, code comments, line numbers |
 | Accent | <img src="assets/palette/d98b6c.svg" width="16" height="16" alt=""> `#d98b6c` | Coral 82% over night. Links, menu icons |
-| Selected | <img src="assets/palette/5c504f.svg" width="16" height="16" alt=""> `#5c504f` | Ash 82% with blush 18%. Selected and active items |
+| Selected | <img src="assets/palette/5c504f.svg" width="16" height="16" alt=""> `#5c504f` | Ash 82% with blush 18%. Selected and active items, badges, note icon circle |
 | Line | <img src="assets/palette/947b70.svg" width="16" height="16" alt=""> `#947b70` | Blush 50% over night. Field borders |
 | Error | <img src="assets/palette/e78182.svg" width="16" height="16" alt=""> `#e78182` | Ember 78% with blush. Error text |
 | Hover | <img src="assets/palette/484143.svg" width="16" height="16" alt=""> `#484143` | Ash 92% with blush 8% |
@@ -86,7 +86,7 @@ Trilium disables its own light/dark switch for custom themes, and its automatic 
 - **Code notes.** CodeMirror 6 gutters, active line, caret, and selection. Syntax colors are not part of the theme: they come from the code-note color scheme chosen in Trilium (VS Code by default).
 - **Boards.** Columns and cards use Ferra surfaces. A note color is mixed into those surfaces so a column stays recognizable and the rest of the palette holds.
 - **Spreadsheets.** Univer menus, dropdowns, tooltips, dialogs, buttons, and the zoom slider use the Ferra surfaces. The grid is blended onto night. The blue cell selection is set by Univer's JavaScript theme and stays blue.
-- **Elsewhere.** Calendar, admonitions, search-syntax coloring, logs, database space usage, note badges, switches, and the dark Excalidraw canvas.
+- **Elsewhere.** Calendar, admonitions, search-syntax coloring, logs, database space usage, note badges, switches, the status bar and its panels, and the Excalidraw toolbar.
 - **Note map.** Relation lines, anchors, and node fills are set with plain hex, which is what the canvas reader accepts.
 
 Note color (`.with-hue`) is cleared in quick-edit dialogs, calendars, tooltips, and embedded panels, so those surfaces stay on the Ferra backgrounds. On a Kanban board the chosen hue is mixed in at a low ratio.

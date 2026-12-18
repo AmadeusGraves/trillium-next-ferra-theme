@@ -47,8 +47,9 @@
  *     ash    raised surfaces: menus, dropdowns, tooltips, cards,
  *            inputs, secondary buttons, modal footer
  *     selected  background of the selected / active item and of
- *            selected text (warm; umber read as purple there)
- *     umber  1px borders and separators, badges, note icon circle
+ *            selected text; also badges, key caps, note icon circle,
+ *            checkboxes, notice bars (warm; umber read as purple there)
+ *     umber  1px borders and separators ONLY, never a filled surface
  *     bark   slider and switch tracks, pressed state, decorative lines.
  *            Never text: it does not reach 4.5 on any background.
  *     line   1px border of fields (3:1 against night and ash)
@@ -140,7 +141,7 @@
 :root {
   --ferra-night: #2b292d;   /* background */
   --ferra-ash:   #383539;
-  --ferra-umber: #4d424b;   /* selection */
+  --ferra-umber: #4d424b;
   --ferra-bark:  #6f5d63;
   --ferra-mist:  #d1d1e0;
   --ferra-sage:  #b1b695;
@@ -215,8 +216,6 @@
   --button-text-color: var(--ferra-blush);
   --button-background-color: var(--ferra-ash);
   --button-border-color: var(--ferra-umber);
-  --button-disabled-text-color: var(--ferra-bark);
-  --button-disabled-background-color: var(--ferra-night);
 
   --cmd-button-background-color: var(--ferra-ash);
   --cmd-button-text-color: var(--ferra-blush);
@@ -265,11 +264,11 @@
   --kbd-border: var(--ferra-umber);
   --overlay-button-background: var(--ferra-ash);
   --overlay-button-color: var(--ferra-blush);
-  --note-list-view-large-icon-background: var(--ferra-umber);
+  --note-list-view-large-icon-background: var(--ferra-selected);
   --note-list-view-large-icon-color: var(--ferra-blush);
 
-  --radio-checkbox-background: var(--ferra-umber);
-  --radio-checkbox-hover-background: var(--ferra-bark);
+  --radio-checkbox-background: var(--ferra-selected);
+  --radio-checkbox-hover-background: var(--ferra-hover);
   --radio-checkbox-indicator-color: var(--ferra-blush);
 
   --select-focus-background: var(--ferra-ash);
@@ -302,7 +301,6 @@
   --menu-item-delimiter-color: var(--ferra-umber);
   --menu-item-group-header-color: var(--ferra-muted);
   --menu-section-background-color: var(--ferra-night);
-  --menu-submenu-mobile-background-color: var(--ferra-night);
 
   --glass-background: var(--ferra-ash);
   --glass-edge-color: var(--ferra-umber);
@@ -327,7 +325,7 @@
   /* Toasts */
   --toast-background: var(--ferra-ash);
   --toast-text-color: var(--ferra-blush);
-  --toast-close-button-background: var(--ferra-umber);
+  --toast-close-button-background: var(--ferra-selected);
 
   /* Quick search */
   --quick-search-background: var(--ferra-night);
@@ -351,7 +349,7 @@
   --left-pane-item-selected-color: var(--ferra-blush);
   --left-pane-item-selected-shadow: none;
   --left-pane-item-selected-shadow-size: 0; /* same box as the hover (Next uses inset 2px) */
-  --left-pane-item-action-button-background: var(--ferra-bark);
+  --left-pane-item-action-button-background: var(--ferra-selected);
   --left-pane-item-action-button-color: var(--ferra-blush);
   --left-pane-item-action-button-hover-background: var(--ferra-blush);
   --left-pane-peek-background: var(--ferra-ash);
@@ -418,12 +416,12 @@
   --new-tab-button-hover-color: var(--ferra-blush);
 
   /* Bars, badges, icons */
-  --alert-bar-background: var(--ferra-umber);
-  --badge-background-color: var(--ferra-umber);
+  --alert-bar-background: var(--ferra-selected);
+  --badge-background-color: var(--ferra-selected);
   --badge-text-color: var(--ferra-blush);
-  --note-icon-background-color: var(--ferra-umber);
+  --note-icon-background-color: var(--ferra-selected);
   --note-icon-color: var(--ferra-blush);
-  --note-icon-hover-background-color: var(--ferra-bark);
+  --note-icon-hover-background-color: var(--ferra-hover);
 
   --promoted-attribute-card-background-color: var(--ferra-ash);
   --floating-button-background-color: var(--ferra-ash);
@@ -456,12 +454,11 @@
   /* Calendar / timeline */
   --calendar-color: var(--ferra-blush);
   --calendar-day-hover-background: var(--ferra-hover);
-  --calendar-day-highlight-background: var(--ferra-umber);   /* day with a note; umber = accent, not hover */
+  --calendar-day-highlight-background: var(--ferra-selected);   /* day with a note */
   --calendar-day-selected-background: var(--ferra-blush);
   --calendar-day-selected-color: var(--ferra-night);
-  --calendar-coll-event-background-color: var(--ferra-umber);
+  --calendar-coll-event-background-color: var(--ferra-selected);
   --calendar-coll-event-text-color: var(--ferra-blush);
-  --calendar-coll-today-background-color: var(--ferra-ash);
   --timeline-bullet-color: var(--ferra-bark);
   --timeline-bullet-hover-color: var(--ferra-blush);
   --timeline-connector-color: var(--ferra-umber);
@@ -473,7 +470,7 @@
   --tooltip-shadow-color: var(--ferra-black);
   --tooltip-backdrop-filter: none;
   --tooltip-kbd-color: var(--ferra-blush);
-  --tooltip-kbd-background: var(--ferra-umber);
+  --tooltip-kbd-background: var(--ferra-selected);
   --tooltip-kbd-border: var(--ferra-night);
   --note-tooltip-background-color: var(--ferra-ash);
 
@@ -481,9 +478,9 @@
   --help-background-color: var(--ferra-ash);
   --help-card-heading-color: var(--ferra-muted);
   --help-kbd-shortcut-color: var(--ferra-blush);
-  --help-kbd-shortcut-background: var(--ferra-umber);
+  --help-kbd-shortcut-background: var(--ferra-selected);
   --help-kbd-shortcut-border: var(--ferra-bark);
-  --help-code-background: var(--ferra-umber);
+  --help-code-background: var(--ferra-selected);
 
   /* CKEditor */
   --ck-editor-popup-border-color: var(--ferra-umber);
@@ -506,8 +503,8 @@
   --note-list-view-search-result-highlight-color: var(--ferra-honey);
 
   /* Tasks */
-  --task-checkbox-without-state-background: var(--ferra-umber);
-  --task-checkbox-without-state-hover-background: var(--ferra-bark);
+  --task-checkbox-without-state-background: var(--ferra-selected);
+  --task-checkbox-without-state-hover-background: var(--ferra-hover);
   --task-checkbox-with-state-background: var(--ferra-rose);   /* states without their own colour, such as "?" */
   --task-checkbox-done-color: var(--ferra-sage-dim);
   --task-checkbox-done-hover-color: var(--ferra-sage);
@@ -557,15 +554,15 @@
      blues, purples and teals */
   --badge-temporaraily-editable-background-color: color-mix(in srgb, var(--ferra-sage) 35%, var(--ferra-night));
   --badge-read-only-background-color: color-mix(in srgb, var(--ferra-ember) 40%, var(--ferra-night));
-  --badge-office-preview-background-color: var(--ferra-umber);
-  --badge-share-background-color: var(--ferra-umber);
-  --badge-snippet-background-color: var(--ferra-umber);
+  --badge-office-preview-background-color: var(--ferra-selected);
+  --badge-share-background-color: var(--ferra-selected);
+  --badge-snippet-background-color: var(--ferra-selected);
   --badge-template-background-color: color-mix(in srgb, var(--ferra-honey) 28%, var(--ferra-night));
   --badge-template-text-color: var(--ferra-blush);
   --badge-clipped-note-background-color: color-mix(in srgb, var(--ferra-coral) 32%, var(--ferra-night));
   --badge-doc-url-background-color: color-mix(in srgb, var(--ferra-sage) 25%, var(--ferra-ash));
   --badge-execute-background-color: color-mix(in srgb, var(--ferra-rose) 30%, var(--ferra-night));
-  --badge-active-content-background-color: var(--ferra-bark);
+  --badge-active-content-background-color: var(--ferra-selected);
 
   --help-card-shadow: none;
 
@@ -576,7 +573,7 @@
   --board-limit-exceeded-background: var(--ferra-error);
   --board-limit-exceeded-outline: var(--ferra-ember);
   --board-drop-hint-color: var(--ferra-blush);
-  --board-drop-placeholder-background: var(--ferra-umber);
+  --board-drop-placeholder-background: var(--ferra-selected);
   --board-column-drop-placeholder-background: var(--ferra-night);
   --board-edit-backdrop: color-mix(in srgb, var(--ferra-black) 40%, transparent);
   --board-selected-ring-color: var(--ferra-focus);
@@ -621,6 +618,24 @@ body {
    plain blush here hid the colour chosen in "Set note colour". */
 #left-pane span.fancytree-node.fancytree-active .fancytree-title {
   color: var(--custom-color, var(--ferra-blush));
+}
+/* Hidden-notes counter and the "unhoist" button on the selected note:
+   same colour as the row, so they would vanish. Night there. */
+:is(#left-pane, .tree-popup-sidebar) span.fancytree-node.fancytree-active {
+  --left-pane-item-action-button-background: var(--ferra-night);
+}
+/* Tree "+" (new child note), "unhoist" and the board filter search
+   button: on hover Trilium paints the circle with
+   --left-pane-item-action-button-hover-background (blush) and keeps
+   the icon blush, so the icon vanished. Night icon on the blush
+   circle, like the primary button (P3). */
+:root :is(#left-pane, .tree-popup-sidebar, .toc) .tree-item-button:hover,
+:root :is(#left-pane, .tree-popup-sidebar) span.fancytree-node.fancytree-selected .fancytree-custom-icon:hover,
+:root .collection-filter button:hover {
+  color: var(--ferra-night);
+}
+:root .tree-wrapper .note-indicator-icon.subtree-hidden-badge {
+  opacity: 1;   /* Trilium fades it to 0.8 */
 }
 #left-pane span.fancytree-expander {
   color: var(--ferra-faint);
@@ -682,9 +697,9 @@ body :is(.note-split, .quick-edit-dialog-wrapper, .tn-embedded-note-panel,
          .nested-note-list-item, .ck-template-icon).with-hue,
 body .note-book-card.with-hue .note-book-header,
 body .board-column h3 {
-  --note-icon-custom-background-color: var(--ferra-umber);
+  --note-icon-custom-background-color: var(--ferra-selected);
   --note-icon-custom-color: var(--ferra-blush);
-  --note-icon-hover-custom-background-color: var(--ferra-bark);
+  --note-icon-hover-custom-background-color: var(--ferra-hover);
 }
 
 /* ─── 5. Board / Kanban ───────────────────────────────────────────── */
@@ -720,10 +735,10 @@ body .board-column h3 {
   background-color: var(--ferra-hover);
 }
 #trilium-app .board-view-container .board-note.editing {
-  background-color: var(--ferra-umber);
+  background-color: var(--ferra-selected);
 }
 #trilium-app .board-view-container .board-column h3 .counter-badge {
-  background-color: var(--ferra-umber);
+  background-color: var(--ferra-selected);
   color: var(--ferra-blush);
 }
 /* Column over its limit: the rule above (by #id) hid Trilium's warning
@@ -750,11 +765,11 @@ body .board-column h3 {
   background-color: color-mix(in srgb, hsl(var(--board-item-hue) 45% 60%) 26%, var(--ferra-hover));
 }
 #trilium-app .board-view-container .board-note.with-hue.editing {
-  background-color: color-mix(in srgb, hsl(var(--board-item-hue) 45% 60%) 26%, var(--ferra-umber));
+  background-color: color-mix(in srgb, hsl(var(--board-item-hue) 45% 60%) 26%, var(--ferra-selected));
 }
 #trilium-app .board-view-container .board-drag-preview .board-drop-hint,
 #trilium-app .board-view-container .board-drag-preview.hint-tinted .board-drop-hint {
-  background-color: var(--ferra-umber);
+  background-color: var(--ferra-selected);
 }
 
 /* ─── 6. Text notes ───────────────────────────────────────────────── */
@@ -800,7 +815,11 @@ body .board-column h3 {
   border-radius: var(--ferra-radius);
 }
 .ck-content pre code,
-.ck-content pre code.hljs { color: var(--ferra-blush); }
+/* Base text. Set on the <pre>: Trilium forces the <code> to inherit, so
+   the colour of the chosen code scheme won (a dark scheme was
+   unreadable in the light variant: 1.2). */
+:root .ck-content :is(pre, pre.hljs),
+:root .ck-content pre code { color: var(--ferra-blush); }
 
 /* highlight.js with the ferra palette */
 .ck-content pre code .hljs-comment,
@@ -834,6 +853,15 @@ body .board-column h3 {
 .ck-content pre code .hljs-deletion       { color: var(--ferra-ember); }
 .ck-content pre code .hljs-meta           { color: var(--ferra-faint); }
 .ck-content pre code .hljs-punctuation    { color: var(--ferra-muted); }
+/* Tokens that the rules above left to the chosen scheme */
+.ck-content pre code .hljs-selector-id,
+.ck-content pre code .hljs-selector-class,
+.ck-content pre code .hljs-selector-attr,
+.ck-content pre code .hljs-selector-pseudo { color: var(--ferra-honey); }
+.ck-content pre code .hljs-doctag,
+.ck-content pre code .hljs-template-tag   { color: var(--ferra-rose); }
+.ck-content pre code .hljs-link           { color: var(--ferra-sage); }
+.ck-content pre code .hljs-subst          { color: var(--ferra-blush); }
 
 .ck-content table td,
 .ck-content table th { border-color: var(--ferra-umber) !important; }
@@ -843,11 +871,11 @@ body .board-column h3 {
   color: var(--ferra-night);
 }
 .ck-find-result {
-  background-color: var(--ferra-umber) !important;
+  background-color: var(--ferra-selected) !important;
   color: inherit !important;
 }
 .ck-find-result_selected {
-  background-color: var(--ferra-accent) !important;
+  background-color: var(--ferra-focus) !important;
   color: var(--ferra-night) !important;
 }
 
@@ -870,7 +898,7 @@ body .board-column h3 {
   background-color: var(--ferra-selected) !important;
 }
 .cm-editor .cm-matchingBracket {
-  background-color: var(--ferra-umber) !important;
+  background-color: var(--ferra-selected) !important;
   outline: 1px solid var(--ferra-bark);
 }
 
@@ -942,6 +970,25 @@ body div.switch-widget,
    apart from the entries */
 .recent-changes-content > div > b {
   color: var(--ferra-accent);
+}
+
+/* Dates under the note title: Trilium fades them to half opacity, which
+   left them at 3.7 (2.7 in light). Timestamp colour instead (P3). */
+:root .title-details {
+  opacity: 1;
+  color: var(--ferra-faint);
+}
+
+/* Button tooltips ("New note"…): Bootstrap sets the system font on
+   them. Same font as the rest of the interface. */
+.tooltip {
+  font-family: var(--main-font-family);
+}
+
+/* Type badges of the content manager: --more-accented-background-color
+   (umber). Same as the other badges. */
+:root .ext-badge.active-content-badge {
+  --color: var(--badge-active-content-background-color);
 }
 
 /* Badges: Trilium hard-codes the text as #fff */
@@ -1042,6 +1089,10 @@ body div.switch-widget,
 .excalidraw.theme--dark {
   --island-bg-color: var(--ferra-ash) !important;
   --button-hover-bg: var(--ferra-hover) !important;
+  /* Selected tool and menu item: Excalidraw's violet (#403e6a) */
+  --color-surface-primary-container: var(--ferra-selected) !important;
+  --color-on-primary-container: var(--ferra-blush) !important;
+  --color-primary-light: var(--ferra-selected) !important;
 }
 
 /* ─── 11. Floating button bars ────────────────────────────────────── */
@@ -1217,7 +1268,7 @@ body div.switch-widget,
 :root :is([class~="univer-text-primary-300"], [class~="!univer-text-primary-300"],
           [class~="univer-text-primary-400"], [class~="univer-text-primary-500"],
           [class~="univer-text-primary-600"], [class~="univer-text-primary-700"],
-          [class~="dark:!univer-text-primary-300"], [class~="dark:univer-text-primary-300"]) {
+          [class~="dark:!univer-text-primary-300"]) {
   color: var(--ferra-blush) !important;
 }
 
@@ -1330,7 +1381,7 @@ body div.switch-widget,
   --univer-green-600: var(--ferra-sage);
   --univer-blue-500: var(--ferra-accent);
 }
-:root button:is([class~="univer-bg-red-500"], [class~="univer-bg-red-600"]) {
+:root button[class~="univer-bg-red-600"] {
   color: var(--ferra-night) !important;
 }
 
@@ -1353,7 +1404,7 @@ body div.switch-widget,
 
 /* Cell being edited: Univer sets a grey background (#1f2124) and a blue
    frame inline. Page background and the focus colour, like the
-   selection it replaces. */
+   fields of the rest of Trilium. */
 :root [data-u-comp="editor"][class~="univer-z-10"] {
   background-color: var(--ferra-night) !important;
 }
